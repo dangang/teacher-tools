@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Tools Pool — Standalone Interactive Lessons</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ivory: #FAF8F3;
+      --card-white: #FFFFFF;
+      --ink-dark: #1A201D;
+      --ink-muted: #525E58;
+      --accent-teal: #0F6E6E;
+      --accent-teal-dark: #0A5353;
+      --tint-aqua: #DFF2F0;
+      --tint-amber: #FDF1CD;
+      --tint-lavender: #ECE6FA;
+      --border-soft: #E5DFD3;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--ink-dark);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#DFF2F0] selection:text-[#1A201D]">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-[#FAF8F3]/95 backdrop-blur-md border-b border-[#E5DFD3]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#0F6E6E] text-white flex items-center justify-center font-editorial text-2xl shadow-sm">
+          T
+        </div>
+        <div>
+          <h1 class="font-editorial text-2xl sm:text-3xl leading-none text-[#1A201D] tracking-tight">
+            Teacher Tools Pool
+          </h1>
+          <p class="text-xs text-[#525E58] mt-0.5">
+            Standalone interactive HTML lessons · Zero install · Supabase connected
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="open-contribute-btn" class="px-4 py-2 rounded-xl bg-white hover:bg-[#FDF1CD] text-[#1A201D] border border-[#DCD4C6] text-xs sm:text-sm font-semibold transition-colors">
+          + Add / Contribute a Tool
+        </button>
+        <a id="github-repo-link" href="https://github.com/dangang/teacher-tools" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#1A201D] hover:bg-[#313B36] text-white text-xs sm:text-sm font-semibold transition-colors">
+          GitHub Repo ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+    <!-- Hero & Class Link Builder -->
+    <section class="bg-white rounded-2xl border border-[#E5DFD3] p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-7 space-y-3">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#DFF2F0] text-[#0F6E6E]">
+          Open Classroom Toolkit
+        </span>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-[#1A201D] leading-tight">
+          Drop a URL into your weekly lesson plan—or download any standalone HTML tool.
+        </h2>
+        <p class="text-sm text-[#525E58] leading-relaxed">
+          Every tool in this pool runs directly in a student's browser with zero logins or installations. Tag your class below so every copied link automatically pre-fills the student's class before submitting to Supabase.
+        </p>
+      </div>
+
+      <!-- Class Tagging Utility Box -->
+      <div class="lg:col-span-5 bg-[#FAF8F3] rounded-2xl border border-[#E5DFD3] p-5 space-y-3">
+        <label for="class-tag-input" class="block text-xs font-bold text-[#1A201D] uppercase tracking-wide">
+          Optional: Tag Links for Your Class
+        </label>
+        <input
+          id="class-tag-input"
+          type="text"
+          placeholder="e.g. Music-10A or Fall-2026"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DCD4C6] text-sm focus:outline-none focus:border-[#0F6E6E]"
+        />
+        <p class="text-xs text-[#525E58] leading-relaxed">
+          When filled, clicking <strong>Copy URL</strong> appends <code class="px-1.5 py-0.5 rounded bg-[#DFF2F0] text-[#0F6E6E] font-mono text-[11px]">?class=...</code> so submissions are grouped automatically in Supabase.
+        </p>
+      </div>
+    </section>
+
+    <!-- Search & Category Filters -->
+    <section class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2" id="category-filters">
+        <button type="button" data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0F6E6E] text-white transition-colors">
+          All Tools
+        </button>
+        <button type="button" data-cat="Music & Listening" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-[#DCD4C6] text-[#1A201D] hover:bg-[#DFF2F0] transition-colors">
+          Music &amp; Listening
+        </button>
+        <button type="button" data-cat="AI & Creative" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-[#DCD4C6] text-[#1A201D] hover:bg-[#FDF1CD] transition-colors">
+          AI &amp; Creative
+        </button>
+        <button type="button" data-cat="Theory & Rhythm" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-[#DCD4C6] text-[#1A201D] hover:bg-[#ECE6FA] transition-colors">
+          Theory &amp; Rhythm
+        </button>
+      </div>
+
+      <div class="w-full sm:w-64">
+        <label for="search-input" class="sr-only">Search tools</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search tools, topics, tags..."
+          class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#DCD4C6] text-sm focus:outline-none focus:border-[#0F6E6E]"
+        />
+      </div>
+    </section>
+
+    <!-- Tools Grid -->
+    <section id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+
+    <!-- Toast Notification (No alert()) -->
+    <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-[#1A201D] text-white text-xs sm:text-sm font-medium shadow-lg">
+      Copied link to clipboard!
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#E5DFD3] bg-white/60 py-6 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-xs text-[#525E58]">
+      <span>Teacher Tools Pool · Built for GitHub Pages + Supabase</span>
+      <span>Every tool is a self-contained HTML file — share by URL or download for offline class demos.</span>
+    </div>
+  </footer>
+
+  <!-- Add / Contribute a Tool Modal -->
+  <div id="contribute-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-[#E5DFD3] max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-5 shadow-xl">
+      <div class="flex items-center justify-between border-b border-[#E5DFD3] pb-3">
+        <div>
+          <span class="text-xs font-bold text-[#0F6E6E]">Modular Pool Workflow</span>
+          <h3 class="font-editorial text-2xl text-[#1A201D]">How to Add or Contribute a New Tool</h3>
+        </div>
+        <button type="button" id="close-contribute-btn" class="px-3 py-1.5 rounded-lg bg-[#FAF8F3] border border-[#DCD4C6] text-xs font-bold">
+          Close ✕
+        </button>
+      </div>
+
+      <ol class="space-y-4 text-sm text-[#1A201D] list-decimal pl-5">
+        <li>
+          <strong>Drop your standalone HTML file into a new folder:</strong>
+          <p class="text-xs text-[#525E58] mt-1">
+            Create <code class="px-1.5 py-0.5 rounded bg-[#FAF8F3] border border-[#E5DFD3]">tools/your-tool-slug/index.html</code> inside the repository (via GitHub upload, Git push, or a contributor Pull Request).
+          </p>
+        </li>
+        <li>
+          <strong>Reuse the shared Supabase submission block:</strong>
+          <p class="text-xs text-[#525E58] mt-1">
+            Set <code class="px-1.5 py-0.5 rounded bg-[#FAF8F3] border border-[#E5DFD3]">TOOL_ID = 'your-tool-slug'</code> and post to <code class="px-1.5 py-0.5 rounded bg-[#FAF8F3] border border-[#E5DFD3]">tool_submissions</code>—no database changes needed!
+          </p>
+        </li>
+        <li>
+          <strong>Register the tool in <code class="text-xs">TOOLS_CATALOG</code> inside this hub file:</strong>
+          <pre class="mt-2 p-3 rounded-xl bg-[#1A201D] text-[#DFF2F0] text-xs overflow-x-auto"><code>{
+  id: 'your-tool-slug',
+  title: 'Your New Teaching Tool',
+  category: 'Theory & Rhythm',
+  language: 'EN',
+  status: 'live',
+  path: 'tools/your-tool-slug/index.html',
+  author: 'Contributor Name',
+  description: 'Short summary of what students explore.',
+  tags: ['Web Audio', 'Interactive']
+}</code></pre>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // REPOSITORY CONFIG
+    // =========================================================================
+    const GITHUB_REPO_URL = 'https://github.com/dangang/teacher-tools';
+
+    // =========================================================================
+    // TOOLS CATALOG — ADD NEW IDEAS OR CONTRIBUTIONS HERE (1 OBJECT = 1 CARD)
+    // =========================================================================
+    const TOOLS_CATALOG = [
+      {
+        id: 'debussy-prelude',
+        title: 'Discovering Debussy — Prélude à l’après-midi d’un faune',
+        category: 'Music & Listening',
+        language: 'HE',
+        status: 'live',
+        path: 'tools/debussy-prelude/index.html',
+        author: 'Course Pool',
+        accent: 'bg-[#DFF2F0] text-[#0F6E6E]',
+        description: 'Interactive orchestra explorer, playable Web Audio flute motif with animated notes, 5-stage synced YouTube player, quizzes, flashcards, and Nano Banana visual prompt studio.',
+        tags: ['Web Audio', 'YouTube Sync', 'AI Prompts', 'Supabase']
+      },
+      {
+        id: 'rhythm-pulse-lab',
+        title: 'Rhythm & Meter Lab (Template Slot)',
+        category: 'Theory & Rhythm',
+        language: 'EN',
+        status: 'soon',
+        path: 'tools/rhythm-pulse-lab/index.html',
+        author: 'Open for Ideas',
+        accent: 'bg-[#ECE6FA] text-[#4B369D]',
+        description: 'Placeholder slot for your next interactive rhythm, polyrhythm, or conducting tool. Replace this entry when your HTML file is ready.',
+        tags: ['Web Audio', 'Template']
+      },
+      {
+        id: 'ai-sound-to-image',
+        title: 'Sound-to-Image Prompt Studio (Template Slot)',
+        category: 'AI & Creative',
+        language: 'EN',
+        status: 'soon',
+        path: 'tools/ai-sound-to-image/index.html',
+        author: 'Open for Contributions',
+        accent: 'bg-[#FDF1CD] text-[#7A590C]',
+        description: 'Placeholder slot for a reusable cross-course AI visual prompt lab where students translate any musical excerpt into visual art.',
+        tags: ['Nano Banana', 'Cross-Course']
+      }
+    ];
+
+    // =========================================================================
+    // HUB UI LOGIC (Filtering, Class-Tagged URL Copy, Standalone HTML Download)
+    // =========================================================================
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let toastTimer = null;
+
+    const repoLinkEl = document.getElementById('github-repo-link');
+    if (repoLinkEl) {
+      repoLinkEl.href = GITHUB_REPO_URL;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function buildToolUrl(relativePath) {
+      const classTag = document.getElementById('class-tag-input').value.trim();
+      const base = new URL(relativePath, window.location.href);
+      if (classTag) {
+        base.searchParams.set('class', classTag);
+      }
+      return base.toString();
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+          return;
+        }
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+    }
+
+    function renderToolsGrid() {
+      const grid = document.getElementById('tools-grid');
+      grid.innerHTML = '';
+
+      const filtered = TOOLS_CATALOG.filter((tool) => {
+        const matchesCat = activeCategory === 'all' || tool.category === activeCategory;
+        const q = searchQuery.toLowerCase();
+        const matchesQuery = !q ||
+          tool.title.toLowerCase().includes(q) ||
+          tool.description.toLowerCase().includes(q) ||
+          tool.tags.some((t) => t.toLowerCase().includes(q));
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-[#E5DFD3] p-10 text-center text-sm text-[#525E58]">
+            No tools match your current filter. Try clearing the search box.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((tool) => {
+        const isLive = tool.status === 'live';
+        const card = document.createElement('article');
+        card.className = `bg-white rounded-2xl border border-[#E5DFD3] p-6 shadow-sm flex flex-col justify-between gap-5 transition-all ${isLive ? 'hover:border-[#0F6E6E]' : 'opacity-80'}`;
+
+        const tagsHtml = tool.tags
+          .map((t) => `<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#FAF8F3] border border-[#E5DFD3] text-[#525E58]">${t}</span>`)
+          .join('');
+
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${tool.accent || 'bg-[#DFF2F0] text-[#0F6E6E]'}">
+                ${tool.category}
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#FAF8F3] border border-[#DCD4C6] text-[#1A201D]">
+                  ${tool.language}
+                </span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${isLive ? 'bg-[#DFF2F0] text-[#0F6E6E]' : 'bg-[#FDF1CD] text-[#7A590C]'}">
+                  ${isLive ? 'Live' : 'Coming Soon'}
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-editorial text-2xl text-[#1A201D] leading-snug">${tool.title}</h3>
+              <p class="text-xs text-[#525E58] mt-1">By ${tool.author}</p>
+            </div>
+
+            <p class="text-xs sm:text-sm text-[#525E58] leading-relaxed">
+              ${tool.description}
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${tagsHtml}
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#E5DFD3] flex flex-wrap items-center gap-2">
+            ${isLive ? `
+              <a data-launch="${tool.path}" href="${tool.path}" class="flex-1 text-center px-4 py-2.5 rounded-xl bg-[#0F6E6E] hover:bg-[#0A5353] text-white text-xs font-semibold transition-colors">
+                Launch Tool ↗
+              </a>
+              <button type="button" data-copy-url="${tool.path}" class="px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] hover:bg-[#DFF2F0] border border-[#DCD4C6] text-[#1A201D] text-xs font-semibold transition-colors">
+                Copy URL
+              </button>
+              <a href="${tool.path}" download="${tool.id}.html" title="Download standalone HTML file" class="px-3 py-2.5 rounded-xl bg-white hover:bg-[#FDF1CD] border border-[#DCD4C6] text-[#1A201D] text-xs font-semibold transition-colors">
+                ⬇ HTML
+              </a>
+            ` : `
+              <button type="button" disabled class="w-full py-2.5 rounded-xl bg-[#FAF8F3] border border-[#E5DFD3] text-[#525E58] text-xs font-semibold cursor-not-allowed">
+                Ready for Your Next Idea
+              </button>
+            `}
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      // Wire dynamic class-tagged Launch & Copy URL actions
+      grid.querySelectorAll('[data-launch]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const url = buildToolUrl(link.getAttribute('data-launch'));
+          window.open(url, '_blank', 'noopener');
+        });
+      });
+
+      grid.querySelectorAll('[data-copy-url]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = buildToolUrl(btn.getAttribute('data-copy-url'));
+          copyTextToClipboard(url, 'Tool URL copied! Paste it into your lesson plan or course site.');
+        });
+      });
+    }
+
+    // Category filter buttons
+    document.querySelectorAll('.cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-cat');
+        document.querySelectorAll('.cat-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0F6E6E] text-white transition-colors'
+            : 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-[#DCD4C6] text-[#1A201D] hover:bg-[#DFF2F0] transition-colors';
+        });
+        renderToolsGrid();
+      });
+    });
+
+    // Search input
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderToolsGrid();
+    });
+
+    // Contribute modal
+    const contributeModal = document.getElementById('contribute-modal');
+    document.getElementById('open-contribute-btn').addEventListener('click', () => contributeModal.classList.remove('hidden'));
+    document.getElementById('close-contribute-btn').addEventListener('click', () => contributeModal.classList.add('hidden'));
+
+    // Initial render
+    renderToolsGrid();
+  </script>
+</body>
+</html>
