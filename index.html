@@ -103,6 +103,25 @@
     .hotspot-node:hover {
       filter: brightness(0.96);
     }
+
+    .dropzone-active {
+      border-color: #0F6E6E !important;
+      background-color: #DDF2F0 !important;
+      box-shadow: 0 0 0 3px rgba(15, 110, 110, 0.18);
+    }
+
+    /* Clean Print / Save as PDF layout for Student Homework Sheet */
+    @media print {
+      body > *:not(#printable-homework-sheet) {
+        display: none !important;
+      }
+      #printable-homework-sheet {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #FFFFFF !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#DDF2F0] selection:text-[#1F2421]">
@@ -125,18 +144,12 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <span id="header-progress-badge" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#DDF2F0] text-[#0F6E6E] border border-[#B5DFDA]">
             התקדמות: 0%
           </span>
-          <button type="button" id="toggle-debussy-player-btn" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-[#FDF0C9] hover:bg-[#f5e2aa] text-[#7A590C] border border-[#EAD59B] transition-colors shadow-sm">
-            🎵 נגן את היצירה (דביסי)
-          </button>
-          <button type="button" id="global-stop-audio-btn" class="hidden text-xs font-bold px-3 py-1.5 rounded-xl bg-[#C94A38] hover:bg-[#a93b2c] text-white transition-colors shadow-sm">
-            ■ עצור מוזיקה
-          </button>
-          <button type="button" id="open-teacher-btn" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-[#0F6E6E] hover:bg-[#0B5555] text-white transition-colors shadow-sm">
-            שלח למורה
+          <button type="button" id="open-teacher-modal-btn" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#0F6E6E] hover:bg-[#0B5555] text-white shadow-xs transition-colors">
+            📤 שלח למורה
           </button>
           <button type="button" id="open-sources-btn" class="text-xs font-medium px-3 py-1.5 rounded-xl bg-white border border-[#DCD4C6] text-[#1F2421] hover:bg-[#FDF0C9] transition-colors">
             מקורות והקלטות
@@ -168,40 +181,6 @@
           7. סטודיו Nano Banana
         </button>
       </nav>
-
-      <!-- Persistent Full-Piece Orchestral Player Drawer (Plays across all tabs) -->
-      <div id="debussy-player-drawer" class="hidden rounded-2xl bg-white border border-[#EAD59B] p-4 shadow-md">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5DFD2]">
-          <div>
-            <span class="text-[11px] font-bold text-[#7A590C]">האזנה ליצירה המלאה · ביצוע תזמורתי</span>
-            <h2 class="font-serif-he text-base font-bold text-[#1F2421]">קלוד דביסי — פרלוד לאחר הצהריים של פאון (1894)</h2>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="player-goto-score-btn" class="px-3 py-1.5 rounded-lg bg-[#DDF2F0] hover:bg-[#c5e8e4] text-[#0F6E6E] text-xs font-bold transition-colors">
-              🎼 לתווים המסורתיים (חליל 9/8)
-            </button>
-            <a href="https://www.youtube.com/watch?v=EvnRC7tSX50" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#FAF7F0] border border-[#DCD4C6] text-[#1F2421] hover:bg-[#FDF0C9] text-xs font-semibold transition-colors">
-              פתח ב-YouTube ↗
-            </a>
-            <button type="button" id="close-debussy-player-btn" class="px-3 py-1.5 rounded-lg bg-[#C94A38] hover:bg-[#a93b2c] text-white text-xs font-bold transition-colors">
-              ■ עצור וסגור נגן
-            </button>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-3 items-center">
-          <div class="md:col-span-5 aspect-video rounded-xl overflow-hidden bg-[#1F2421] border border-[#E5DFD2]">
-            <iframe id="debussy-yt-iframe" class="w-full h-full" src="" title="קלוד דביסי — פרלוד לאחר הצהריים של פאון" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="md:col-span-7 space-y-2 text-xs text-[#4A534E] leading-relaxed">
-            <p class="font-semibold text-[#1F2421]">
-              טיפ להאזנה בכיתה: השאירו את הנגן פתוח ועברו בין הלשוניות כדי לעקוב במקביל אחר התווים המסורתיים של החליל (לשונית 2), מסע הפרלוד (לשונית 3) או יצירת התמונה (לשונית 7).
-            </p>
-            <p>
-              ביצוע: התזמורת הסימפונית של בוסטון בניצוחו של ליאונרד ברנשטיין. אם הרשת הבית-ספרית חוסמת נגן מוטמע, לחצו על „פתח ב-YouTube ↗” או האזינו למוטיב החליל הסינתטי בלשונית 2.
-            </p>
-          </div>
-        </div>
-      </div>
     </div>
   </header>
 
@@ -231,14 +210,8 @@
             <button type="button" id="continue-exploring-btn" class="px-5 py-3 rounded-xl bg-[#0F6E6E] hover:bg-[#0B5555] text-white text-sm font-semibold shadow-sm transition-colors">
               המשך חקירה ←
             </button>
-            <button type="button" id="dashboard-play-debussy-btn" class="px-4 py-3 rounded-xl bg-[#FDF0C9] hover:bg-[#f5e2aa] text-[#7A590C] border border-[#EAD59B] text-xs sm:text-sm font-bold transition-colors">
-              🎵 נגן את היצירה (דביסי)
-            </button>
-            <button type="button" id="dashboard-goto-score-btn" class="px-4 py-3 rounded-xl bg-[#DDF2F0] hover:bg-[#c5e8e4] text-[#0F6E6E] border border-[#B5DFDA] text-xs sm:text-sm font-bold transition-colors">
-              🎼 תווים מסורתיים (חליל 9/8)
-            </button>
-            <button type="button" id="dashboard-teacher-btn" class="px-4 py-3 rounded-xl bg-white hover:bg-[#FAF7F0] text-[#1F2421] border border-[#DCD4C6] text-xs sm:text-sm font-semibold transition-colors">
-              שלח סיכום למורה
+            <button type="button" id="dash-teacher-modal-btn" class="px-4 py-3 rounded-xl bg-[#FDF0C9] hover:bg-[#f6e3ac] text-[#7A590C] border border-[#EAD59B] text-xs sm:text-sm font-semibold transition-colors">
+              📤 שלח הגשה למורה
             </button>
             <button type="button" id="reset-progress-trigger" class="px-4 py-3 rounded-xl bg-[#FAF7F0] hover:bg-[#FBE2DC] text-[#1F2421] border border-[#DCD4C6] text-xs sm:text-sm font-medium transition-colors">
               איפוס התקדמות
@@ -447,268 +420,40 @@
             <span class="text-xs font-bold text-[#0F6E6E]">תחנה 01 · צבע תזמורתי והרמוניה</span>
             <h2 class="font-serif-he text-2xl font-bold text-[#1F2421]">מפת התזמורת והפרטיטורה האינטראקטיבית</h2>
             <p class="text-sm text-[#4A534E]">
-              האזינו לפתיחת החליל על החמשה, ולאחר מכן לחצו על 5 מוקדי הצליל בבמת התזמורת כדי לגלות כיצד דביסי בונה צבע והרמוניה.
-            </p>
-          </div>
-
-          <div class="flex items-center gap-2 bg-[#DDF2F0] px-3.5 py-2 rounded-xl border border-[#B5DFDA]">
-            <span class="text-xs font-semibold text-[#1F2421]">מוקדים שנחקרו:</span>
-            <span id="orchestra-explored-count" class="text-sm font-bold text-[#0F6E6E]">0/5</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Real-Time Animated Flute Motif Score -->
-      <div id="flute-score-card" class="bg-white rounded-2xl border border-[#E5DFD2] p-5 sm:p-6 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span class="text-xs font-bold text-[#C94A38]">תווים מסורתיים מונפשים · 9/8 · Très modéré</span>
-            <h3 class="font-serif-he text-xl font-bold text-[#1F2421]">מוטיב החליל הפותח — תווים מסורתיים בזמן אמת</h3>
-            <p class="text-xs sm:text-sm text-[#4A534E]">
-              לחצו על „נגן מוטיב החליל” כדי לראות כל תו נדלק על החמשה בזמן אמת (מ-C♯5 אל הטריטון G♮4 וחזרה), או לחצו על כל תו בנפרד.
+              לחצו על 5 מוקדי הצליל בבמת התזמורת כדי לגלות כיצד דביסי בונה צבע, אור וריחוף הרמוני.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="score-play-btn" class="px-4 py-2.5 rounded-xl bg-[#0F6E6E] hover:bg-[#0B5555] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors flex items-center gap-2">
-              <span id="score-play-icon">▶</span>
-              <span id="score-play-text">נגן מוטיב החליל</span>
-            </button>
-            <button type="button" id="score-tempo-btn" class="px-3.5 py-2.5 rounded-xl bg-[#FAF7F0] hover:bg-[#FDF0C9] text-[#1F2421] border border-[#DCD4C6] text-xs font-semibold transition-colors">
-              קצב: איטי ללמידה
-            </button>
-            <button type="button" id="score-open-orchestra-player-btn" class="px-3.5 py-2.5 rounded-xl bg-[#FDF0C9] hover:bg-[#f5e2aa] text-[#7A590C] border border-[#EAD59B] text-xs font-bold transition-colors">
-              🎵 ביצוע תזמורתי מלא
-            </button>
-            <button type="button" id="toggle-imslp-score-btn" class="px-3.5 py-2.5 rounded-xl bg-[#EAE4F8] hover:bg-[#dcd3f3] text-[#4B369D] border border-[#D2C6F0] text-xs font-bold transition-colors">
-              📄 פרטיטורה תזמורתית מלאה (PDF)
-            </button>
-          </div>
-        </div>
-
-        <!-- Traditional Animated Flute Notation SVG (9/8, 4 sharps, tied C#5, 16th B4, triplet, G natural tritone, A-B-B#-C#) -->
-        <div class="rounded-xl bg-[#FAF7F0] border border-[#E5DFD2] p-3 sm:p-4 overflow-x-auto">
-          <svg id="flute-score-svg" viewBox="0 0 820 198" class="w-full min-w-[680px] h-auto block select-none" dir="ltr" role="img" aria-label="תווים מסורתיים מונפשים למוטיב החליל הפותח של דביסי">
-            <rect x="8" y="8" width="804" height="182" rx="14" fill="#FFFFFF" stroke="#E5DFD2" />
-
-            <!-- Tritone Bracket -->
-            <path d="M 162 34 L 162 24 L 518 24 L 518 34" fill="none" stroke="#C94A38" stroke-width="2" />
-            <text x="340" y="19" text-anchor="middle" fill="#C94A38" font-size="12" font-weight="bold">טריטון (Tritone): C♯5 → G♮4</text>
-
-            <!-- 5 Staff Lines (E4=110, G4=96, B4=82, D5=68, F5=54) -->
-            <g stroke="#B8B0A0" stroke-width="1.3">
-              <line x1="26" y1="54" x2="796" y2="54" />
-              <line x1="26" y1="68" x2="796" y2="68" />
-              <line x1="26" y1="82" x2="796" y2="82" />
-              <line x1="26" y1="96" x2="796" y2="96" />
-              <line x1="26" y1="110" x2="796" y2="110" />
-            </g>
-
-            <!-- Barlines -->
-            <line x1="26" y1="54" x2="26" y2="110" stroke="#7A7366" stroke-width="1.5" />
-            <line x1="716" y1="54" x2="716" y2="110" stroke="#7A7366" stroke-width="1.5" />
-            <line x1="792" y1="54" x2="792" y2="110" stroke="#7A7366" stroke-width="1.5" />
-            <line x1="796" y1="54" x2="796" y2="110" stroke="#7A7366" stroke-width="3" />
-
-            <!-- Treble Clef -->
-            <text x="34" y="106" fill="#0F6E6E" font-size="58" font-family="Georgia, serif">𝄞</text>
-
-            <!-- 4-Sharp Key Signature (F#, C#, G#, D#) -->
-            <g fill="#374151" font-size="17" font-weight="bold" font-family="Georgia, serif">
-              <text x="72" y="59">♯</text>
-              <text x="83" y="80">♯</text>
-              <text x="94" y="52">♯</text>
-              <text x="105" y="73">♯</text>
-            </g>
-
-            <!-- 9/8 Time Signature -->
-            <g fill="#1F2421" font-size="22" font-weight="bold" font-family="Georgia, serif" text-anchor="middle">
-              <text x="128" y="79">9</text>
-              <text x="128" y="106">8</text>
-            </g>
-
-            <!-- Expression Markings (Cleanly separated) -->
-            <text x="162" y="148" text-anchor="middle" fill="#1F2421" font-size="16" font-weight="bold" font-style="italic" font-family="Georgia, serif">p</text>
-            <text x="275" y="148" text-anchor="middle" fill="#4A534E" font-size="12" font-style="italic" font-family="Georgia, serif">doux et expressif</text>
-
-            <!-- Phrase Slur & Ties -->
-            <path d="M 162 46 Q 455 28, 752 46" fill="none" stroke="#6B7280" stroke-width="1.4" />
-            <!-- Tie 1: dotted quarter C#5 -> 8th C#5 -->
-            <path d="M 168 64 Q 196 52, 220 64" fill="none" stroke="#1F2421" stroke-width="1.8" />
-            <!-- Tie 2: 8th C#5 -> 16th C#5 -->
-            <path d="M 228 64 Q 246 54, 262 64" fill="none" stroke="#1F2421" stroke-width="1.8" />
-
-            <!-- Beaming: Beat 2 (8th C#5 + 16th C#5 + 16th B4, stems down) -->
-            <line x1="217" y1="124" x2="297" y2="124" stroke="#1F2421" stroke-width="3.2" />
-            <line x1="259" y1="118" x2="297" y2="118" stroke="#1F2421" stroke-width="2.6" />
-
-            <!-- Beaming: 16th-Note Triplet (A#4 - A natural 4 - G#4, stems down) -->
-            <line x1="351" y1="126" x2="449" y2="126" stroke="#1F2421" stroke-width="3.2" />
-            <line x1="351" y1="120" x2="449" y2="120" stroke="#1F2421" stroke-width="2.6" />
-            <text x="400" y="142" text-anchor="middle" fill="#1F2421" font-size="12" font-weight="bold" font-style="italic">3</text>
-
-            <!-- Beaming: Beat 3 (dotted 8th G natural 4 + 16th A4 + 16th B4 + 16th B#4) -->
-            <line x1="511" y1="126" x2="665" y2="126" stroke="#1F2421" stroke-width="3.2" />
-            <line x1="575" y1="120" x2="665" y2="120" stroke="#1F2421" stroke-width="2.6" />
-
-            <!-- Moving Playhead Line -->
-            <line id="score-playhead" x1="162" y1="42" x2="162" y2="154" stroke="#D97706" stroke-width="2.5" stroke-dasharray="4 3" opacity="0" />
-
-            <!-- Note 0: Dotted Quarter C#5 -->
-            <g class="score-note cursor-pointer" data-note-idx="0">
-              <circle class="note-halo" cx="162" cy="75" r="16" fill="#F59E0B" opacity="0" />
-              <line x1="155" y1="77" x2="155" y2="122" stroke="#1F2421" stroke-width="1.6" />
-              <ellipse class="note-head" cx="162" cy="75" rx="7.5" ry="5.5" transform="rotate(-18 162 75)" fill="#0F6E6E" />
-              <circle cx="174" cy="72" r="2.2" fill="#1F2421" />
-              <text class="note-lbl" x="162" y="176" text-anchor="middle" fill="#C94A38" font-size="11" font-weight="bold">C♯5</text>
-            </g>
-
-            <!-- Note 1: Tied 8th C#5 -->
-            <g class="score-note cursor-pointer" data-note-idx="1">
-              <circle class="note-halo" cx="224" cy="75" r="15" fill="#F59E0B" opacity="0" />
-              <line x1="217" y1="77" x2="217" y2="124" stroke="#1F2421" stroke-width="1.6" />
-              <ellipse class="note-head" cx="224" cy="75" rx="7.5" ry="5.5" transform="rotate(-18 224 75)" fill="#0F6E6E" />
-              <text class="note-lbl" x="224" y="176" text-anchor="middle" fill="#57615C" font-size="10">(קשור)</text>
-            </g>
-
-            <!-- Note 2: Tied 16th C#5 -->
-            <g class="score-note cursor-pointer" data-note-idx="2">
-              <circle class="note-halo" cx="266" cy="75" r="14" fill="#F59E0B" opacity="0" />
-              <line x1="259" y1="77" x2="259" y2="124" stroke="#1F2421" stroke-width="1.6" />
-              <ellipse class="note-head" cx="266" cy="75" rx="7.5" ry="5.5" transform="rotate(-18 266 75)" fill="#0F6E6E" />
-              <text class="note-lbl" x="266" y="176" text-anchor="middle" fill="#57615C" font-size="10">(קשור)</text>
-            </g>
-
-            <!-- Note 3: 16th B4 -->
-            <g class="score-note cursor-pointer" data-note-idx="3">
-              <circle class="note-halo" cx="304" cy="82" r="15" fill="#14B8A6" opacity="0" />
-              <line x1="297" y1="84" x2="297" y2="124" stroke="#1F2421" stroke-width="1.6" />
-              <ellipse class="note-head" cx="304" cy="82" rx="7.5" ry="5.5" transform="rotate(-18 304 82)" fill="#0F6E6E" />
-              <text class="note-lbl" x="304" y="176" text-anchor="middle" fill="#1F2421" font-size="11" font-weight="600">B4</text>
-            </g>
-
-            <!-- Note 4: Triplet 16th A#4 -->
-            <g class="score-note cursor-pointer" data-note-idx="4">
-              <circle class="note-halo" cx="358" cy="89" r="15" fill="#14B8A6" opacity="0" />
-              <text x="339" y="94" fill="#1F2421" font-size="16" font-weight="bold">♯</text>
-              <line x1="351" y1="91" x2="351" y2="126" stroke="#1F2421" stroke-width="1.6" />
-              <ellipse class="note-head" cx="358" cy="89" rx="7.5" ry="5.5" transform="rotate(-18 358 89)" fill="#0F6E6E" />
-              <text class="note-lbl" x="358" y="176" text-anchor="middle" fill="#1F2421" font-size="11" font-weight="600">A♯4</text>
-            </g>
-
-            <!-- Note 5: Triplet 16th A natural 4 -->
-            <g class="score-note cursor-pointer" data-note-idx="5">
-              <circle class="note-halo" cx="408" cy="89" r="15" fill="#14B8A6" opacity="0" />
-              <text x="389" y="94" fill="#1F2421" font-size="16" font-weight="bold">♮</text>
-              <line x1="401" y1="91" x2="401" y2="126" stroke="#1F2421" stroke-width="1.6" />
-              <ellipse class="note-head" cx="408" cy="89" rx="7.5" ry="5.5" transform="rotate(-18 408 89)" fill="#0F6E6E" />
-              <text class="note-lbl" x="408" y="176" text-anchor="middle" fill="#1F2421" font-size="11" font-weight="600">A♮4</text>
-            </g>
-
-            <!-- Note 6: Triplet 16th G#4 -->
-            <g class="score-note cursor-pointer" data-note-idx="6">
-              <circle class="note-halo" cx="456" cy="96" r="15" fill="#14B8A6" opacity="0" />
-              <line x1="449" y1="98" x2="449" y2="126" stroke="#1F2421" stroke-width="1.6" />
-              <ellipse class="note-head" cx="456" cy="96" rx="7.5" ry="5.5" transform="rotate(-18 456 96)" fill="#0F6E6E" />
-              <text class="note-lbl" x="456" y="176" text-anchor="middle" fill="#1F2421" font-size="11" font-weight="600">G♯4</text>
-            </g>
-
-            <!-- Note 7: Dotted 8th G natural 4 (TRITONE!) -->
-            <g class="score-note cursor-pointer" data-note-idx="7">
-              <circle class="note-halo" cx="518" cy="96" r="17" fill="#EF4444" opacity="0" />
-              <text x="498" y="101" fill="#C94A38" font-size="17" font-weight="bold">♮</text>
-              <line x1="511" y1="98" x2="511" y2="126" stroke="#1F2421" stroke-width="1.6" />
-              <ellipse class="note-head" cx="518" cy="96" rx="7.5" ry="5.5" transform="rotate(-18 518 96)" fill="#C94A38" />
-              <circle cx="530" cy="93" r="2.2" fill="#C94A38" />
-              <text class="note-lbl" x="518" y="176" text-anchor="middle" fill="#C94A38" font-size="11" font-weight="bold">G♮4</text>
-            </g>
-
-            <!-- Note 8: 16th A4 -->
-            <g class="score-note cursor-pointer" data-note-idx="8">
-              <circle class="note-halo" cx="582" cy="89" r="15" fill="#14B8A6" opacity="0" />
-              <line x1="575" y1="91" x2="575" y2="126" stroke="#1F2421" stroke-width="1.6" />
-              <ellipse class="note-head" cx="582" cy="89" rx="7.5" ry="5.5" transform="rotate(-18 582 89)" fill="#0F6E6E" />
-              <text class="note-lbl" x="582" y="176" text-anchor="middle" fill="#1F2421" font-size="11" font-weight="600">A4</text>
-            </g>
-
-            <!-- Note 9: 16th B4 -->
-            <g class="score-note cursor-pointer" data-note-idx="9">
-              <circle class="note-halo" cx="626" cy="82" r="15" fill="#14B8A6" opacity="0" />
-              <line x1="619" y1="84" x2="619" y2="126" stroke="#1F2421" stroke-width="1.6" />
-              <ellipse class="note-head" cx="626" cy="82" rx="7.5" ry="5.5" transform="rotate(-18 626 82)" fill="#0F6E6E" />
-              <text class="note-lbl" x="626" y="176" text-anchor="middle" fill="#1F2421" font-size="11" font-weight="600">B4</text>
-            </g>
-
-            <!-- Note 10: 16th B#4 -->
-            <g class="score-note cursor-pointer" data-note-idx="10">
-              <circle class="note-halo" cx="672" cy="82" r="15" fill="#14B8A6" opacity="0" />
-              <text x="653" y="87" fill="#1F2421" font-size="16" font-weight="bold">♯</text>
-              <line x1="665" y1="84" x2="665" y2="126" stroke="#1F2421" stroke-width="1.6" />
-              <ellipse class="note-head" cx="672" cy="82" rx="7.5" ry="5.5" transform="rotate(-18 672 82)" fill="#0F6E6E" />
-              <text class="note-lbl" x="672" y="176" text-anchor="middle" fill="#1F2421" font-size="11" font-weight="600">B♯4</text>
-            </g>
-
-            <!-- Note 11: Bar 2 Dotted Quarter C#5 -->
-            <g class="score-note cursor-pointer" data-note-idx="11">
-              <circle class="note-halo" cx="752" cy="75" r="16" fill="#F59E0B" opacity="0" />
-              <line x1="745" y1="77" x2="745" y2="122" stroke="#1F2421" stroke-width="1.6" />
-              <ellipse class="note-head" cx="752" cy="75" rx="7.5" ry="5.5" transform="rotate(-18 752 75)" fill="#0F6E6E" />
-              <circle cx="764" cy="72" r="2.2" fill="#1F2421" />
-              <text class="note-lbl" x="752" y="176" text-anchor="middle" fill="#C94A38" font-size="11" font-weight="bold">C♯5</text>
-            </g>
-          </svg>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span id="score-status-text" class="font-bold text-[#0F6E6E]">מוכן לנגינה — לחצו „נגן מוטיב החליל” או הקישו על כל תו בחמשה.</span>
-          <span class="text-[#57615C]">צליל חליל סינתטי רך עם ויברטו טבעי (ללא תלות בקובצי שמע חיצוניים)</span>
-        </div>
-
-        <!-- Expandable Full Orchestral Score Viewer (IMSLP Public Domain PDF) -->
-        <div id="imslp-score-drawer" class="hidden rounded-xl bg-[#FAF7F0] border border-[#D2C6F0] p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-bold text-[#4B369D]">פרטיטורה תזמורתית מלאה · נחלת הכלל (IMSLP)</span>
-              <h4 class="font-serif-he text-base font-bold text-[#1F2421]">Prélude à l'après-midi d'un faune — Full Orchestral Score</h4>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <a href="https://ks15.imslp.org/files/imglnks/usimg/4/40/IMSLP14736-Debussy_-_Pr%C3%A9lude_%C3%A0_l'apr%C3%A8s-midi_d'un_faune_(orch._score).pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#0F6E6E] hover:bg-[#0B5555] text-white text-xs font-bold transition-colors">
-                פתח פרטיטורה בחלון חדש (PDF) ↗
-              </a>
-              <button type="button" id="close-imslp-score-btn" class="px-3 py-1.5 rounded-lg bg-white hover:bg-[#FBE2DC] text-[#1F2421] border border-[#DCD4C6] text-xs font-semibold transition-colors">
-                הסתר תצוגה ✕
-              </button>
+            <a href="https://ks15.imslp.org/files/imglnks/usimg/4/40/IMSLP14736-Debussy_-_Pr%C3%A9lude_%C3%A0_l'apr%C3%A8s-midi_d'un_faune_(orch._score).pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold px-3 py-2 rounded-xl bg-[#FDF0C9] hover:bg-[#f6e3ac] text-[#7A590C] border border-[#EAD59B] transition-colors">
+              📄 פרטיטורה תזמורתית מלאה (PDF) ↗
+            </a>
+            <div class="flex items-center gap-2 bg-[#DDF2F0] px-3.5 py-2 rounded-xl border border-[#B5DFDA]">
+              <span class="text-xs font-semibold text-[#1F2421]">מוקדים שנחקרו:</span>
+              <span id="orchestra-explored-count" class="text-sm font-bold text-[#0F6E6E]">0/5</span>
             </div>
           </div>
+        </div>
 
-          <div class="w-full h-[540px] rounded-xl overflow-hidden bg-white border border-[#DCD4C6]">
-            <iframe id="imslp-score-iframe" class="w-full h-full" src="" title="פרטיטורה תזמורתית מלאה — קלוד דביסי (IMSLP)"></iframe>
+        <!-- Controls Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E5DFD2]">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="mode-timbre-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0F6E6E] text-white transition-colors">
+              תצוגת גוון וצבע
+            </button>
+            <button type="button" id="mode-harmony-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#FAF7F0] text-[#1F2421] border border-[#DCD4C6] hover:bg-[#EAE4F8] transition-colors">
+              תצוגת הרמוניה ומבנה
+            </button>
+            <button type="button" id="toggle-labels-btn" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#FAF7F0] text-[#1F2421] border border-[#DCD4C6] hover:bg-[#FDF0C9] transition-colors">
+              הסתר תוויות
+            </button>
           </div>
 
-          <p class="text-xs text-[#57615C]">
-            הערה: בדפדפנים ניידים או אם שרת IMSLP חוסם הצגת PDF מוטמעת, לחצו על <strong>„פתח פרטיטורה בחלון חדש (PDF) ↗”</strong> כדי לצפות בתווים במסך מלא.
-          </p>
-        </div>
-      </div>
-
-      <!-- Orchestra Map Controls Bar (Directly above the map so changes are immediately visible) -->
-      <div class="bg-white rounded-2xl border border-[#E5DFD2] p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="mode-timbre-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0F6E6E] text-white transition-colors">
-            תצוגת גוון וצבע
-          </button>
-          <button type="button" id="mode-harmony-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#FAF7F0] text-[#1F2421] border border-[#DCD4C6] hover:bg-[#EAE4F8] transition-colors">
-            תצוגת הרמוניה ומבנה
-          </button>
-          <button type="button" id="toggle-labels-btn" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#FAF7F0] text-[#1F2421] border border-[#DCD4C6] hover:bg-[#FDF0C9] transition-colors">
-            הסתר תוויות
-          </button>
-        </div>
-
-        <div class="flex items-center gap-1.5">
-          <button type="button" id="zoom-in-btn" title="הגדל תצוגה" class="px-3 py-1.5 rounded-lg bg-[#FAF7F0] border border-[#DCD4C6] text-xs font-bold hover:bg-[#DDF2F0]">+</button>
-          <button type="button" id="zoom-out-btn" title="הקטן תצוגה" class="px-3 py-1.5 rounded-lg bg-[#FAF7F0] border border-[#DCD4C6] text-xs font-bold hover:bg-[#DDF2F0]">−</button>
-          <button type="button" id="zoom-reset-btn" class="px-3 py-1.5 rounded-lg bg-[#FAF7F0] border border-[#DCD4C6] text-xs font-medium hover:bg-[#DDF2F0]">איפוס תצוגה</button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="zoom-in-btn" title="הגדל תצוגה" class="px-3 py-1.5 rounded-lg bg-[#FAF7F0] border border-[#DCD4C6] text-xs font-bold hover:bg-[#DDF2F0]">+</button>
+            <button type="button" id="zoom-out-btn" title="הקטן תצוגה" class="px-3 py-1.5 rounded-lg bg-[#FAF7F0] border border-[#DCD4C6] text-xs font-bold hover:bg-[#DDF2F0]">−</button>
+            <button type="button" id="zoom-reset-btn" class="px-3 py-1.5 rounded-lg bg-[#FAF7F0] border border-[#DCD4C6] text-xs font-medium hover:bg-[#DDF2F0]">איפוס תצוגה</button>
+          </div>
         </div>
       </div>
 
@@ -718,13 +463,16 @@
           <div class="w-full overflow-hidden rounded-xl bg-[#FAF7F0] border border-[#E5DFD2]">
             <svg id="orchestra-svg" viewBox="0 0 640 410" class="w-full h-auto block select-none" role="img" aria-label="תרשים אינטראקטיבי של תזמורת דביסי">
               <g id="orchestra-viewport" transform="translate(0,0) scale(1)">
+                <!-- Stage Semicircle Backdrop -->
                 <path d="M 45 360 A 275 275 0 0 1 595 360 Z" fill="#EFECE3" stroke="#D8D0C0" stroke-width="2" />
                 <path d="M 115 360 A 205 205 0 0 1 525 360 Z" fill="#F7F4EC" stroke="#E2DACB" stroke-width="1.5" />
                 <path d="M 190 360 A 130 130 0 0 1 450 360 Z" fill="#FFFFFF" stroke="#E2DACB" stroke-width="1.5" />
 
+                <!-- Conductor Podium -->
                 <rect x="285" y="346" width="70" height="22" rx="6" fill="#0F6E6E" />
                 <text x="320" y="361" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">מנצח</text>
 
+                <!-- Decorative Score Staff Lines at Top -->
                 <g opacity="0.35" stroke="#8C8373" stroke-width="1">
                   <line x1="60" y1="30" x2="580" y2="30" />
                   <line x1="60" y1="36" x2="580" y2="36" />
@@ -736,30 +484,35 @@
                   Très modéré · 9/8 · doux et expressif
                 </text>
 
+                <!-- Hotspot 1: Solo Flute -->
                 <g class="hotspot-node" data-spot="flute" transform="translate(320, 235)">
                   <circle r="44" fill="#DDF2F0" stroke="#0F6E6E" stroke-width="3" />
                   <text y="-4" text-anchor="middle" fill="#0F6E6E" font-size="12" font-weight="bold">חליל סולו</text>
                   <text class="spot-label" y="14" text-anchor="middle" fill="#1F2421" font-size="10">C♯ → G♮ (9/8)</text>
                 </g>
 
+                <!-- Hotspot 2: Harp Glissandos -->
                 <g class="hotspot-node" data-spot="harp" transform="translate(125, 225)">
                   <circle r="42" fill="#FDF0C9" stroke="#C58B17" stroke-width="2.5" />
                   <text y="-4" text-anchor="middle" fill="#7A590C" font-size="12" font-weight="bold">נבלים</text>
                   <text class="spot-label" y="14" text-anchor="middle" fill="#1F2421" font-size="10">גליסנדו והרמוניקות</text>
                 </g>
 
+                <!-- Hotspot 3: Muted & Divided Strings -->
                 <g class="hotspot-node" data-spot="strings" transform="translate(205, 305)">
                   <circle r="43" fill="#EAE4F8" stroke="#6E56CF" stroke-width="2.5" />
                   <text y="-4" text-anchor="middle" fill="#4B369D" font-size="12" font-weight="bold">כלי קשת</text>
                   <text class="spot-label" y="14" text-anchor="middle" fill="#1F2421" font-size="10">עמומים ומחולקים</text>
                 </g>
 
+                <!-- Hotspot 4: French Horns -->
                 <g class="hotspot-node" data-spot="horns" transform="translate(445, 165)">
                   <circle r="42" fill="#FBE2DC" stroke="#C94A38" stroke-width="2.5" />
                   <text y="-4" text-anchor="middle" fill="#8F2E20" font-size="12" font-weight="bold">קרנות יער</text>
                   <text class="spot-label" y="14" text-anchor="middle" fill="#1F2421" font-size="10">הד חמים ומרחף</text>
                 </g>
 
+                <!-- Hotspot 5: Antique Crotales -->
                 <g class="hotspot-node" data-spot="crotales" transform="translate(525, 275)">
                   <circle r="41" fill="#DDF2F0" stroke="#0F6E6E" stroke-width="2.5" />
                   <text y="-4" text-anchor="middle" fill="#0F6E6E" font-size="12" font-weight="bold">קרוטאלס</text>
@@ -786,16 +539,7 @@
               החליל פותח לבדו במנעד הנמוך-בינוני החמים, ללא ליווי הרמוני, ומתאר קו כרומטי המתפתל בין דו-דיאז (C♯) לסול טבעי (G♮) במשקל 9/8 גמיש.
             </p>
             <div id="spot-extra" class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#E5DFD2] text-xs text-[#1F2421] leading-relaxed">
-              הקשר חזותי: הצליל הרך והמהסס דומה לקו מכחול עדין המגיח מתוך אובך של אחר-צהריים חם.
-            </div>
-            <div class="flex flex-wrap items-center gap-2 pt-1">
-              <button type="button" id="play-spot-audio-btn" class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0F6E6E] hover:bg-[#0B5555] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
-                <span>▶</span>
-                <span id="play-spot-audio-label">השמע הדגמת צליל: חליל סולו (C♯–G♮)</span>
-              </button>
-              <button type="button" id="stop-spot-audio-btn" class="px-3.5 py-2.5 rounded-xl bg-[#FBE2DC] hover:bg-[#f4cec5] text-[#8F2E20] text-xs font-bold transition-colors">
-                ■ עצור
-              </button>
+              <strong>הקשר חזותי:</strong> הצליל הרך והמהסס דומה לקו מכחול עדין המגיח מתוך אובך של אחר-צהריים חם.
             </div>
           </div>
 
@@ -832,128 +576,166 @@
             <span class="text-xs font-bold text-[#0F6E6E]">תחנה 02 · רצף מבני מפושט</span>
             <h2 class="font-serif-he text-2xl font-bold text-[#1F2421]">מסע בעקבות הפרלוד (5 תחנות מרכזיות)</h2>
             <p class="text-sm text-[#4A534E]">
-              גררו את המחוון או השתמשו בפקדים כדי לעקוב אחר הקשת הצורנית (A–B–A′ וקודה).
+              גררו את המחוון או השתמשו בפקדים כדי לעקוב אחר הקשת הצורנית (A–B–A′ וקודה) — מייצג שלבים מבניים ולא תזמון שעון קשיח.
             </p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="prelude-flute-audio-btn" class="px-3.5 py-2 rounded-xl bg-[#0F6E6E] hover:bg-[#0B5555] text-white text-xs font-bold transition-colors">
-              ▶ האזן למוטיב החליל
-            </button>
-            <div class="bg-[#FDF0C9] px-3.5 py-2 rounded-xl border border-[#EAD59B] text-xs font-bold text-[#7A590C]">
-              שלבים שנחקרו: <span id="prelude-visited-count">0/5</span>
-            </div>
+          <div class="bg-[#FDF0C9] px-3.5 py-2 rounded-xl border border-[#EAD59B] text-xs font-bold text-[#7A590C]">
+            שלבים שנחקרו: <span id="prelude-explored-count">0/5</span>
           </div>
         </div>
 
-        <!-- SVG Formal Arc (LTR to match slider direction) -->
-        <div class="rounded-xl bg-[#FAF7F0] border border-[#E5DFD2] p-4 overflow-x-auto">
-          <svg viewBox="0 0 640 130" class="w-full min-w-[520px] h-auto block select-none" dir="ltr" role="img" aria-label="קשת צורנית של 5 שלבי הפרלוד">
-            <path d="M 60 95 Q 320 15, 580 95" fill="none" stroke="#DCD4C6" stroke-width="6" stroke-linecap="round" />
-            <path id="prelude-arc-progress" d="M 60 95 Q 320 15, 580 95" fill="none" stroke="#0F6E6E" stroke-width="6" stroke-linecap="round" stroke-dasharray="528" stroke-dashoffset="528" class="transition-all duration-500" />
+        <!-- SVG Melodic Contour & Formal Arc Visualizer -->
+        <div class="rounded-xl bg-[#FAF7F0] border border-[#E5DFD2] p-4">
+          <svg viewBox="0 0 700 150" class="w-full h-auto block" role="img" aria-label="תרשים קשת מבנית של הפרלוד">
+            <path d="M 40 120 Q 180 45, 350 32 T 660 122" fill="none" stroke="#CBD5D1" stroke-width="4" stroke-linecap="round" />
+            <path id="prelude-arc-progress" d="M 40 120 Q 180 45, 350 32 T 660 122" fill="none" stroke="#0F6E6E" stroke-width="5" stroke-linecap="round" stroke-dasharray="660" stroke-dashoffset="528" class="transition-all duration-300" />
 
-            <g class="prelude-svg-node cursor-pointer" data-stage="0" transform="translate(60, 95)">
-              <circle r="18" fill="#0F6E6E" stroke="#0F6E6E" stroke-width="3" />
-              <text y="5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold">1</text>
+            <!-- 5 Stage Nodes -->
+            <g class="prelude-svg-node cursor-pointer" data-stage="0" transform="translate(65, 110)">
+              <circle r="15" fill="#0F6E6E" stroke="#FFFFFF" stroke-width="3" />
+              <text y="4" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">1</text>
+              <text y="30" text-anchor="middle" fill="#1F2421" font-size="11" font-weight="600">חליל בודד</text>
             </g>
-            <g class="prelude-svg-node cursor-pointer" data-stage="1" transform="translate(190, 62)">
-              <circle r="18" fill="#FFFFFF" stroke="#0F6E6E" stroke-width="3" />
-              <text y="5" text-anchor="middle" fill="#0F6E6E" font-size="12" font-weight="bold">2</text>
+
+            <g class="prelude-svg-node cursor-pointer" data-stage="1" transform="translate(205, 62)">
+              <circle r="15" fill="#FFFFFF" stroke="#0F6E6E" stroke-width="3" />
+              <text y="4" text-anchor="middle" fill="#0F6E6E" font-size="11" font-weight="bold">2</text>
+              <text y="30" text-anchor="middle" fill="#1F2421" font-size="11" font-weight="600">נבל וקרנות</text>
             </g>
-            <g class="prelude-svg-node cursor-pointer" data-stage="2" transform="translate(320, 50)">
-              <circle r="18" fill="#FFFFFF" stroke="#0F6E6E" stroke-width="3" />
-              <text y="5" text-anchor="middle" fill="#0F6E6E" font-size="12" font-weight="bold">3</text>
+
+            <g class="prelude-svg-node cursor-pointer" data-stage="2" transform="translate(350, 34)">
+              <circle r="15" fill="#FFFFFF" stroke="#0F6E6E" stroke-width="3" />
+              <text y="4" text-anchor="middle" fill="#0F6E6E" font-size="11" font-weight="bold">3</text>
+              <text y="30" text-anchor="middle" fill="#1F2421" font-size="11" font-weight="600">התרחבות צבע</text>
             </g>
-            <g class="prelude-svg-node cursor-pointer" data-stage="3" transform="translate(450, 62)">
-              <circle r="18" fill="#FFFFFF" stroke="#0F6E6E" stroke-width="3" />
-              <text y="5" text-anchor="middle" fill="#0F6E6E" font-size="12" font-weight="bold">4</text>
+
+            <g class="prelude-svg-node cursor-pointer" data-stage="3" transform="translate(495, 62)">
+              <circle r="15" fill="#FFFFFF" stroke="#0F6E6E" stroke-width="3" />
+              <text y="4" text-anchor="middle" fill="#0F6E6E" font-size="11" font-weight="bold">4</text>
+              <text y="30" text-anchor="middle" fill="#1F2421" font-size="11" font-weight="600">מרכז רה-במול</text>
             </g>
-            <g class="prelude-svg-node cursor-pointer" data-stage="4" transform="translate(580, 95)">
-              <circle r="18" fill="#FFFFFF" stroke="#0F6E6E" stroke-width="3" />
-              <text y="5" text-anchor="middle" fill="#0F6E6E" font-size="12" font-weight="bold">5</text>
+
+            <g class="prelude-svg-node cursor-pointer" data-stage="4" transform="translate(635, 112)">
+              <circle r="15" fill="#FFFFFF" stroke="#0F6E6E" stroke-width="3" />
+              <text y="4" text-anchor="middle" fill="#0F6E6E" font-size="11" font-weight="bold">5</text>
+              <text y="30" text-anchor="middle" fill="#1F2421" font-size="11" font-weight="600">קודה וקרוטאלס</text>
             </g>
           </svg>
+        </div>
 
-          <!-- Range Slider (LTR to match SVG arc) -->
-          <div class="mt-3 px-2">
-            <input id="prelude-range" type="range" min="0" max="4" step="1" value="0" dir="ltr" class="prelude-slider w-full" aria-label="בחירת שלב בפרלוד" />
+        <!-- Horizontal Slider (LTR to match SVG arc left-to-right) & Transport Controls -->
+        <div class="space-y-4">
+          <div class="px-2">
+            <label for="prelude-range" class="sr-only">בחר שלב במסע הפרלוד</label>
+            <input id="prelude-range" dir="ltr" type="range" min="0" max="4" step="1" value="0" class="prelude-slider w-full" />
           </div>
 
-          <!-- Stage Pills & Playback Controls -->
-          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" data-stage-pill="0" class="stage-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0F6E6E] text-white">1. חליל</button>
-              <button type="button" data-stage-pill="1" class="stage-pill px-2.5 py-1 rounded-lg text-xs font-medium bg-[#FAF7F0] border border-[#DCD4C6]">2. נבל וקרנות</button>
-              <button type="button" data-stage-pill="2" class="stage-pill px-2.5 py-1 rounded-lg text-xs font-medium bg-[#FAF7F0] border border-[#DCD4C6]">3. התרחבות</button>
-              <button type="button" data-stage-pill="3" class="stage-pill px-2.5 py-1 rounded-lg text-xs font-medium bg-[#FAF7F0] border border-[#DCD4C6]">4. מרכז לירי</button>
-              <button type="button" data-stage-pill="4" class="stage-pill px-2.5 py-1 rounded-lg text-xs font-medium bg-[#FAF7F0] border border-[#DCD4C6]">5. קודה</button>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="stage-prev-btn" class="px-3.5 py-2 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-xs font-semibold hover:bg-[#DDF2F0]">
+                → הקודם
+              </button>
+              <button type="button" id="stage-next-btn" class="px-3.5 py-2 rounded-xl bg-[#0F6E6E] text-white text-xs font-semibold hover:bg-[#0B5555]">
+                הבא ←
+              </button>
+              <button type="button" id="stage-play-btn" class="px-3.5 py-2 rounded-xl bg-[#DDF2F0] text-[#0F6E6E] border border-[#B5DFDA] text-xs font-semibold hover:bg-[#c8eae6]">
+                נגן אוטומטית
+              </button>
+              <button type="button" id="stage-pause-btn" class="px-3.5 py-2 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-xs font-medium hover:bg-[#FDF0C9]">
+                השהה
+              </button>
+              <button type="button" id="stage-restart-btn" class="px-3.5 py-2 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-xs font-medium hover:bg-[#FBE2DC]">
+                התחל מחדש
+              </button>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" id="stage-prev-btn" class="px-3 py-1.5 rounded-lg bg-white border border-[#DCD4C6] text-xs font-semibold hover:bg-[#DDF2F0]">הקודם</button>
-              <button type="button" id="stage-next-btn" class="px-3 py-1.5 rounded-lg bg-white border border-[#DCD4C6] text-xs font-semibold hover:bg-[#DDF2F0]">הבא</button>
-              <button type="button" id="stage-play-btn" class="px-3 py-1.5 rounded-lg bg-[#0F6E6E] text-white text-xs font-semibold hover:bg-[#0B5555]">▶ הפעל רצף</button>
-              <button type="button" id="stage-pause-btn" class="px-3 py-1.5 rounded-lg bg-white border border-[#DCD4C6] text-xs font-semibold hover:bg-[#FDF0C9]">השהה</button>
-              <button type="button" id="stage-restart-btn" class="px-3 py-1.5 rounded-lg bg-white border border-[#DCD4C6] text-xs font-semibold hover:bg-[#FBE2DC]">מההתחלה</button>
+
+            <!-- Clickable Stage Pills -->
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-stage-pill="0" class="stage-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0F6E6E] text-white">שלב 1</button>
+              <button type="button" data-stage-pill="1" class="stage-pill px-2.5 py-1 rounded-lg text-xs font-medium bg-[#FAF7F0] border border-[#DCD4C6]">שלב 2</button>
+              <button type="button" data-stage-pill="2" class="stage-pill px-2.5 py-1 rounded-lg text-xs font-medium bg-[#FAF7F0] border border-[#DCD4C6]">שלב 3</button>
+              <button type="button" data-stage-pill="3" class="stage-pill px-2.5 py-1 rounded-lg text-xs font-medium bg-[#FAF7F0] border border-[#DCD4C6]">שלב 4</button>
+              <button type="button" data-stage-pill="4" class="stage-pill px-2.5 py-1 rounded-lg text-xs font-medium bg-[#FAF7F0] border border-[#DCD4C6]">שלב 5</button>
             </div>
           </div>
         </div>
 
-        <!-- Stage Detail Card -->
-        <div class="bg-[#DDF2F0]/60 rounded-2xl border border-[#B5DFDA] p-5 space-y-2">
-          <span id="stage-badge" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-white text-[#0F6E6E]">שלב 1 מתוך 5 · חלק A (פתיחה)</span>
-          <h3 id="stage-title" class="font-serif-he text-xl font-bold text-[#1F2421]"></h3>
-          <p id="stage-body" class="text-sm text-[#1F2421] leading-relaxed"></p>
-          <p id="stage-cue" class="text-xs font-semibold text-[#0F6E6E] pt-1"></p>
+        <!-- Stage Details Card -->
+        <div class="bg-[#DDF2F0]/55 rounded-2xl border border-[#B5DFDA] p-5 sm:p-6 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span id="stage-badge" class="text-xs font-bold text-[#0F6E6E]">שלב 1 מתוך 5 · חלק A</span>
+            <span class="text-xs text-[#375A57]">רצף מבני מפושט</span>
+          </div>
+          <h3 id="stage-title" class="font-serif-he text-xl font-bold text-[#1F2421]">
+            1. פתיחת החליל הבודד (Unaccompanied Flute Opening)
+          </h3>
+          <p id="stage-body" class="text-sm text-[#1F2421] leading-relaxed">
+            חליל הצד מציג לבדו את המוטיב המרכזי: ירידה כרומטית מדו-דיאז לסול טבעי (טריטון) ועלייה רכה חזרה, בנשימה חופשית של משקל 9/8 ללא תמיכת אקורדים.
+          </p>
+          <p id="stage-cue" class="text-xs text-[#375A57] font-medium">
+            מה לשמוע: תחושה של חוסר הכרעה טונאלית—כאילו הפאון מתעורר לאט מתוך חלום.
+          </p>
         </div>
       </div>
 
-      <!-- Put the Stages in Order Mini-Exercise -->
+      <!-- Put the Stages in Order Interactive Exercise -->
       <div class="bg-white rounded-2xl border border-[#E5DFD2] p-6 shadow-sm space-y-4">
-        <div>
-          <h3 class="font-serif-he text-xl font-bold text-[#1F2421]">תרגיל קצר: סדרו את 5 שלבי הפרלוד</h3>
-          <p class="text-xs sm:text-sm text-[#4A534E]">לחצו על הכרטיסיות לפי הסדר שבו הן מופיעות ביצירה, מהפתיחה ועד הסיום.</p>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-serif-he text-xl font-bold text-[#1F2421]">תרגיל רצף: סדרו את שלבי היצירה</h3>
+            <p class="text-xs sm:text-sm text-[#4A534E]">לחצו על השלבים המעורבבים לפי הסדר הנכון מתחילת הפרלוד ועד הקודה.</p>
+          </div>
+          <button type="button" id="order-reset-btn" class="px-3.5 py-2 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-xs font-semibold hover:bg-[#FBE2DC]">
+            ערבב מחדש
+          </button>
         </div>
+
         <div id="order-pool" class="flex flex-wrap gap-2"></div>
+
         <div class="p-4 rounded-xl bg-[#FAF7F0] border border-[#E5DFD2] space-y-2">
-          <div class="text-xs font-bold text-[#57615C]">הסדר שבחרתם:</div>
-          <div id="order-chosen" class="flex flex-wrap gap-2 min-h-[32px]"></div>
+          <div class="text-xs font-bold text-[#57615C]">הסדר שבחרתם (1 → 5):</div>
+          <div id="order-chosen" class="flex flex-wrap gap-2 min-h-[34px]"></div>
         </div>
+
         <div class="flex flex-wrap items-center gap-3">
-          <button type="button" id="order-check-btn" class="px-5 py-2.5 rounded-xl bg-[#0F6E6E] hover:bg-[#0B5555] text-white text-xs sm:text-sm font-semibold transition-colors">בדוק סדר</button>
-          <button type="button" id="order-reset-btn" class="px-4 py-2.5 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-xs sm:text-sm font-medium hover:bg-[#FDF0C9]">ערבב מחדש</button>
+          <button type="button" id="order-check-btn" class="px-4 py-2 rounded-xl bg-[#0F6E6E] text-white text-xs sm:text-sm font-semibold hover:bg-[#0B5555]">
+            בדוק סדר
+          </button>
           <span id="order-feedback" class="text-xs sm:text-sm font-semibold"></span>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: LINKED TIMELINE & PARIS CULTURAL MAP                           -->
+    <!-- TAB 4: LINKED HISTORICAL TIMELINE & PARIS CULTURAL MAP                -->
     <!-- ===================================================================== -->
     <section id="panel-timeline" class="tab-panel hidden space-y-6">
       <div class="bg-white rounded-2xl border border-[#E5DFD2] p-6 shadow-sm space-y-4">
         <div>
           <span class="text-xs font-bold text-[#6E56CF]">הקשר היסטורי ואמנותי · פריז 1876–1912</span>
-          <h2 class="font-serif-he text-2xl font-bold text-[#1F2421]">ציר זמן ומפת התרבות של פריז</h2>
+          <h2 class="font-serif-he text-2xl font-bold text-[#1F2421]">ציר זמן מקושר ומפת אתרי התרבות בפריז</h2>
           <p class="text-sm text-[#4A534E]">
-            לחצו על שנה בציר הזמן או על נקודה במפת פריז כדי לגלות את הקשר בין שירה, ציור, גמלאן ומחול.
+            בחרו שנה בציר הזמן או נקודת ציון במפת פריז כדי לראות כיצד שירה סימבוליסטית, ציור אימפרסיוניסטי ומחול התחברו ליצירתו של דביסי.
           </p>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <button type="button" data-era="1876" class="era-btn p-3 rounded-xl border-2 border-[#0F6E6E] bg-[#DDF2F0] text-right transition-all">
-            <div class="text-xs font-bold text-[#0F6E6E]">1876</div>
-            <div class="text-xs sm:text-sm font-bold text-[#1F2421]">שיר מלארמה</div>
+        <!-- 4 Linked Timeline Buttons -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button type="button" data-era="1876" class="era-btn p-3.5 rounded-xl border-2 border-[#0F6E6E] bg-[#DDF2F0] text-right transition-all">
+            <div class="text-lg font-bold text-[#0F6E6E]">1876</div>
+            <div class="text-xs font-semibold text-[#1F2421]">השיר של מלארמה</div>
           </button>
-          <button type="button" data-era="1889" class="era-btn p-3 rounded-xl border border-[#DCD4C6] bg-[#FAF7F0] text-right hover:bg-[#FDF0C9] transition-all">
-            <div class="text-xs font-bold text-[#7A590C]">1889</div>
-            <div class="text-xs sm:text-sm font-bold text-[#1F2421]">גמלאן בתערוכה</div>
+          <button type="button" data-era="1889" class="era-btn p-3.5 rounded-xl border border-[#DCD4C6] bg-[#FAF7F0] text-right hover:bg-[#FDF0C9] transition-all">
+            <div class="text-lg font-bold text-[#7A590C]">1889</div>
+            <div class="text-xs font-semibold text-[#1F2421]">התערוכה העולמית וגמלאן</div>
           </button>
-          <button type="button" data-era="1894" class="era-btn p-3 rounded-xl border border-[#DCD4C6] bg-[#FAF7F0] text-right hover:bg-[#DDF2F0] transition-all">
-            <div class="text-xs font-bold text-[#4B369D]">1894</div>
-            <div class="text-xs sm:text-sm font-bold text-[#1F2421]">בכורת הפרלוד</div>
+          <button type="button" data-era="1894" class="era-btn p-3.5 rounded-xl border border-[#DCD4C6] bg-[#FAF7F0] text-right hover:bg-[#EAE4F8] transition-all">
+            <div class="text-lg font-bold text-[#4B369D]">1894</div>
+            <div class="text-xs font-semibold text-[#1F2421]">בכורת הפרלוד בפריז</div>
           </button>
-          <button type="button" data-era="1912" class="era-btn p-3 rounded-xl border border-[#DCD4C6] bg-[#FAF7F0] text-right hover:bg-[#FBE2DC] transition-all">
-            <div class="text-xs font-bold text-[#8F2E20]">1912</div>
-            <div class="text-xs sm:text-sm font-bold text-[#1F2421]">בלט ניז׳ינסקי</div>
+          <button type="button" data-era="1912" class="era-btn p-3.5 rounded-xl border border-[#DCD4C6] bg-[#FAF7F0] text-right hover:bg-[#FBE2DC] transition-all">
+            <div class="text-lg font-bold text-[#8F2E20]">1912</div>
+            <div class="text-xs font-semibold text-[#1F2421]">הבלט של ניז'ינסקי</div>
           </button>
         </div>
       </div>
@@ -963,12 +745,10 @@
         <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E5DFD2] p-5 shadow-sm">
           <div class="rounded-xl bg-[#FAF7F0] border border-[#E5DFD2] p-3">
             <svg viewBox="0 0 600 340" class="w-full h-auto block select-none" role="img" aria-label="מפת אתרי תרבות בפריז הקשורים לדביסי">
-              <!-- Stylized River Seine Curve -->
               <path d="M 30 225 Q 170 140, 310 185 T 575 230" fill="none" stroke="#B5DFDA" stroke-width="26" stroke-linecap="round" />
               <path d="M 30 225 Q 170 140, 310 185 T 575 230" fill="none" stroke="#0F6E6E" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.5" />
               <text x="295" y="190" text-anchor="middle" fill="#0F6E6E" font-size="11" font-weight="bold">נהר הסן · פריז</text>
 
-              <!-- Marker 1: 1876 Mallarmé Salon (Rue de Rome) -->
               <g class="map-marker cursor-pointer" data-era="1876" transform="translate(260, 75)">
                 <circle r="22" fill="#0F6E6E" stroke="#FFFFFF" stroke-width="3" />
                 <text y="4" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">1876</text>
@@ -976,7 +756,6 @@
                 <text y="40" text-anchor="middle" fill="#1F2421" font-size="10" font-weight="600">סלון רחוב רומא (מלארמה)</text>
               </g>
 
-              <!-- Marker 2: 1889 Exposition Universelle -->
               <g class="map-marker cursor-pointer" data-era="1889" transform="translate(125, 255)">
                 <circle r="22" fill="#FFFFFF" stroke="#C58B17" stroke-width="3" />
                 <text y="4" text-anchor="middle" fill="#7A590C" font-size="10" font-weight="bold">1889</text>
@@ -984,7 +763,6 @@
                 <text y="40" text-anchor="middle" fill="#1F2421" font-size="10" font-weight="600">התערוכה העולמית (שאן דה מארס)</text>
               </g>
 
-              <!-- Marker 3: 1894 Société Nationale Premiere -->
               <g class="map-marker cursor-pointer" data-era="1894" transform="translate(365, 118)">
                 <circle r="22" fill="#FFFFFF" stroke="#6E56CF" stroke-width="3" />
                 <text y="4" text-anchor="middle" fill="#4B369D" font-size="10" font-weight="bold">1894</text>
@@ -992,7 +770,6 @@
                 <text y="40" text-anchor="middle" fill="#1F2421" font-size="10" font-weight="600">אולם האגודה הלאומית למוזיקה</text>
               </g>
 
-              <!-- Marker 4: 1912 Théâtre du Châtelet -->
               <g class="map-marker cursor-pointer" data-era="1912" transform="translate(465, 245)">
                 <circle r="22" fill="#FFFFFF" stroke="#C94A38" stroke-width="3" />
                 <text y="4" text-anchor="middle" fill="#8F2E20" font-size="10" font-weight="bold">1912</text>
@@ -1137,7 +914,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 7: NANO BANANA VISUAL PROMPT STUDIO + LIVE GEMINI GENERATION        -->
+    <!-- TAB 7: NANO BANANA VISUAL PROMPT STUDIO + UPLOAD / DRAG / SEND        -->
     <!-- ===================================================================== -->
     <section id="panel-nanobanana" class="tab-panel hidden space-y-6">
       <div class="bg-white rounded-2xl border border-[#E5DFD2] p-6 shadow-sm space-y-3">
@@ -1151,13 +928,8 @@
           </span>
         </div>
         <p class="text-sm text-[#4A534E] leading-relaxed">
-          האזינו בדמיון לתיבות הפתיחה של החליל (<em>Très modéré, doux et expressif</em>). נסחו מחשבה בעברית, בחרו סגנון אווירה, השוו בין פרומפט מילולי לפרומפט אימפרסיוניסטי, והפיקו תמונה או פרומפט באנגלית עבור Nano Banana.
+          האזינו לתיבות הפתיחה של החליל (<em>Très modéré, doux et expressif</em>). נסחו מחשבה בעברית, העתיקו את הפרומפט באנגלית אל <strong>Gemini / Nano Banana (בחינם)</strong>, וגררו או העלו את התמונה שיצרתם חזרה לכאן כדי לשלוח למורה.
         </p>
-        <div class="pt-1">
-          <button type="button" id="nb-flute-audio-btn" class="px-4 py-2 rounded-xl bg-[#DDF2F0] hover:bg-[#c5e8e4] text-[#0F6E6E] border border-[#B5DFDA] text-xs font-bold transition-colors">
-            ▶ האזן לפתיחת החליל (C♯–G♮) להשראה
-          </button>
-        </div>
       </div>
 
       <!-- Literal vs. Evocative Comparison Box -->
@@ -1183,7 +955,7 @@
         </div>
       </div>
 
-      <!-- Prompt Builder + Live Image Generation Result -->
+      <!-- Prompt Builder + Photo Upload / Drag & Drop / Live Generation -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E5DFD2] p-6 shadow-sm space-y-5">
           <!-- Presets -->
@@ -1212,13 +984,18 @@
 
           <!-- Generated English Prompt for Nano Banana -->
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <label for="nb-english-prompt" class="text-xs font-bold text-[#0F6E6E]">
                 3. פרומפט מוכן באנגלית עבור Nano Banana (ניתן לעריכה):
               </label>
-              <button type="button" id="nb-copy-btn" class="text-xs font-bold text-[#0F6E6E] hover:underline">
-                העתק פרומפט ללוח
-              </button>
+              <div class="flex items-center gap-3">
+                <button type="button" id="nb-copy-btn" class="text-xs font-bold text-[#0F6E6E] hover:underline">
+                  📋 העתק פרומפט ללוח
+                </button>
+                <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#6E56CF] hover:underline">
+                  פתח Gemini / Nano Banana (חינם) ↗
+                </a>
+              </div>
             </div>
             <textarea id="nb-english-prompt" dir="ltr" rows="4" class="w-full p-3.5 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-left text-xs sm:text-sm text-[#1F2421] leading-relaxed focus:outline-none focus:border-[#0F6E6E]"></textarea>
             <div id="nb-copy-status" class="text-xs font-semibold text-[#0F6E6E] min-h-[18px]"></div>
@@ -1235,19 +1012,34 @@
           </div>
         </div>
 
-        <!-- Visual Result Preview Card -->
+        <!-- Visual Result Preview Card (Upload / Drag & Drop / Paste) -->
         <div class="lg:col-span-5 bg-[#FAF7F0] rounded-2xl border border-[#DCD4C6] p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-[#1F2421]">תצוגת תוצאה חזותית</span>
-            <span class="text-[11px] text-[#57615C]">gemini-3.1-flash-image</span>
+            <span class="text-xs font-bold text-[#1F2421]">4. התמונה שלך (גרירה / העלאה / הדבקה)</span>
+            <span class="text-[11px] text-[#57615C]">תומך גם ב-Ctrl+V</span>
           </div>
 
-          <div id="nb-image-frame" class="w-full aspect-[4/3] rounded-xl bg-white border border-[#E5DFD2] flex flex-col items-center justify-center p-5 text-center overflow-hidden">
-            <p class="text-sm font-semibold text-[#1F2421]">התמונה שתיצרו תופיע כאן</p>
+          <div id="nb-image-frame" class="w-full aspect-[4/3] rounded-xl bg-white border-2 border-dashed border-[#CBD5D1] flex flex-col items-center justify-center p-5 text-center overflow-hidden transition-all cursor-pointer">
+            <p class="text-sm font-semibold text-[#1F2421]">גררו לכאן את התמונה מ-Nano Banana</p>
             <p class="text-xs text-[#57615C] mt-1 leading-relaxed">
-              לחצו על „הפק תמונה עכשיו” להפעלת מחולל התמונות, או העתיקו את הפרומפט באנגלית להדבקה ישירה ב-Nano Banana / Google AI Studio.
+              או לחצו להעלאת קובץ תמונה מהמחשב / הדביקו מהלוח (Ctrl+V), או הפיקו תמונה ישירות.
             </p>
           </div>
+
+          <!-- Hidden File Input & Photo Actions -->
+          <input id="nb-photo-upload" type="file" accept="image/*" class="hidden" />
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="nb-upload-btn" class="flex-1 px-3.5 py-2 rounded-xl bg-white hover:bg-[#DDF2F0] text-[#0F6E6E] border border-[#B5DFDA] text-xs font-bold transition-colors">
+              📁 העלה תמונה מהמחשב
+            </button>
+            <button type="button" id="nb-remove-photo-btn" class="hidden px-3 py-2 rounded-xl bg-[#FBE2DC] hover:bg-[#f5cec5] text-[#8F2E20] border border-[#E8B8AC] text-xs font-semibold transition-colors">
+              הסר תמונה
+            </button>
+          </div>
+
+          <button type="button" id="nb-send-teacher-btn" class="w-full py-2.5 rounded-xl bg-[#0F6E6E] hover:bg-[#0B5555] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors">
+            📤 שלח עבודה למורה (כולל התמונה והפרומפט)
+          </button>
 
           <div id="nb-api-message" class="text-xs text-[#4A534E] leading-relaxed"></div>
         </div>
@@ -1255,6 +1047,78 @@
     </section>
 
   </main>
+
+  <!-- Send to Teacher Modal (Includes Uploaded/Generated Photo) -->
+  <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-[#E5DFD2] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-[#E5DFD2] pb-3">
+        <div>
+          <h3 class="font-serif-he text-xl font-bold text-[#1F2421]">שליחת עבודה והגשה למורה</h3>
+          <p class="text-xs text-[#57615C]">כולל התקדמות, ציונים, הפרומפט והתמונה שהעליתם או יצרתם</p>
+        </div>
+        <button type="button" id="close-teacher-modal-btn" class="px-3 py-1 rounded-lg bg-[#FAF7F0] border border-[#DCD4C6] text-xs font-bold">סגור ✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label for="student-name-input" class="block text-xs font-bold text-[#1F2421] mb-1">שם התלמיד/ה</label>
+          <input id="student-name-input" type="text" placeholder="למשל: נועה כהן" class="w-full px-3 py-2 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-xs sm:text-sm focus:outline-none focus:border-[#0F6E6E]" />
+        </div>
+        <div>
+          <label for="student-class-input" class="block text-xs font-bold text-[#1F2421] mb-1">כיתה / קבוצה</label>
+          <input id="student-class-input" type="text" placeholder="למשל: י׳2 מוזיקה" class="w-full px-3 py-2 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-xs sm:text-sm focus:outline-none focus:border-[#0F6E6E]" />
+        </div>
+        <div>
+          <label for="teacher-email-input" class="block text-xs font-bold text-[#1F2421] mb-1">אימייל המורה</label>
+          <input id="teacher-email-input" type="email" dir="ltr" value="dangang10@gmail.com" class="w-full px-3 py-2 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-xs sm:text-sm text-left focus:outline-none focus:border-[#0F6E6E]" />
+        </div>
+      </div>
+
+      <div>
+        <label for="student-note-input" class="block text-xs font-bold text-[#1F2421] mb-1">מחשבה אישית / רפלקציה למורה (אופציונלי)</label>
+        <textarea id="student-note-input" rows="2" placeholder="מה שמעתם בפתיחת החליל וכיצד זה משתקף בתמונה שיצרתם?" class="w-full px-3 py-2 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-xs sm:text-sm focus:outline-none focus:border-[#0F6E6E]"></textarea>
+      </div>
+
+      <!-- Attached Photo Preview inside Teacher Modal -->
+      <div class="p-4 rounded-xl bg-[#FAF7F0] border border-[#E5DFD2] space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[#0F6E6E]">התמונה המצורפת להגשה:</span>
+          <button type="button" id="teacher-quick-upload-btn" class="text-xs font-bold text-[#0F6E6E] underline">
+            החלף / העלה תמונה
+          </button>
+        </div>
+        <div id="teacher-artwork-preview" class="w-full min-h-[110px] rounded-lg bg-white border border-dashed border-[#CBD5D1] flex items-center justify-center p-3 text-center overflow-hidden">
+          <span class="text-xs text-[#57615C]">טרם צורפה תמונה. העלו או גררו תמונה בסטודיו Nano Banana (או לחצו „החלף / העלה תמונה” כאן).</span>
+        </div>
+      </div>
+
+      <!-- Summary Text Preview -->
+      <div class="space-y-1">
+        <span class="text-xs font-bold text-[#57615C]">תצוגה מקדימה של סיכום ההגשה:</span>
+        <pre id="teacher-summary-text" class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#E5DFD2] text-xs text-[#1F2421] whitespace-pre-wrap font-sans max-h-40 overflow-y-auto leading-relaxed"></pre>
+      </div>
+
+      <!-- Submission Action Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="teacher-download-html-btn" class="px-4 py-2.5 rounded-xl bg-[#0F6E6E] hover:bg-[#0B5555] text-white text-xs sm:text-sm font-bold transition-colors">
+          💾 הורד דף הגשה עם התמונה (HTML)
+        </button>
+        <button type="button" id="teacher-print-pdf-btn" class="px-4 py-2.5 rounded-xl bg-[#6E56CF] hover:bg-[#5842b3] text-white text-xs sm:text-sm font-bold transition-colors">
+          🖨️ שמור כ-PDF / הדפס (עם התמונה)
+        </button>
+        <button type="button" id="teacher-copy-summary-btn" class="px-4 py-2.5 rounded-xl bg-[#FAF7F0] hover:bg-[#DDF2F0] text-[#1F2421] border border-[#DCD4C6] text-xs sm:text-sm font-semibold transition-colors">
+          📋 העתק סיכום טקסט
+        </button>
+        <button type="button" id="teacher-mailto-btn" class="px-4 py-2.5 rounded-xl bg-[#FDF0C9] hover:bg-[#f6e3ac] text-[#7A590C] border border-[#EAD59B] text-xs sm:text-sm font-semibold transition-colors">
+          ✉️ פתח טיוטת מייל למורה
+        </button>
+      </div>
+      <div id="teacher-action-status" class="text-xs font-semibold text-[#0F6E6E] min-h-[18px]"></div>
+    </div>
+  </div>
+
+  <!-- Hidden Printable Homework Sheet (Rendered cleanly on Print / Save as PDF) -->
+  <div id="printable-homework-sheet" class="hidden p-8 text-[#1F2421] max-w-3xl mx-auto space-y-5" dir="rtl"></div>
 
   <!-- Curated Sources & References Drawer Modal -->
   <div id="sources-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
@@ -1264,17 +1128,21 @@
         <button type="button" id="close-sources-btn" class="px-3 py-1 rounded-lg bg-[#FAF7F0] border border-[#DCD4C6] text-xs font-bold">סגור ✕</button>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <a href="https://ks15.imslp.org/files/imglnks/usimg/4/40/IMSLP14736-Debussy_-_Pr%C3%A9lude_%C3%A0_l'apr%C3%A8s-midi_d'un_faune_(orch._score).pdf" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-[#FDF0C9] border border-[#EAD59B] hover:border-[#0F6E6E] block">
+          <div class="font-bold text-[#7A590C]">📄 פרטיטורה תזמורתית מלאה (IMSLP PDF) ↗</div>
+          <div class="text-xs text-[#5B4716] mt-1">קובץ התווים המלא לתזמורת של דביסי</div>
+        </a>
+        <a href="https://imslp.org/wiki/Pr%C3%A9lude_%C3%A0_l%27apr%C3%A8s-midi_d%27un_faune%2C_CD_87_(Debussy%2C_Claude)" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] hover:border-[#0F6E6E] block">
+          <div class="font-bold text-[#0F6E6E]">IMSLP: עמוד היצירה והקלטות ↗</div>
+          <div class="text-xs text-[#57615C] mt-1">תווים מלאים ותפקידי תזמורת</div>
+        </a>
         <a href="https://www.britannica.com/biography/Claude-Debussy" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] hover:border-[#0F6E6E] block">
           <div class="font-bold text-[#0F6E6E]">Britannica: Claude Debussy ↗</div>
           <div class="text-xs text-[#57615C] mt-1">ביוגרפיה, סגנון והקשר היסטורי</div>
         </a>
-        <a href="https://imslp.org/wiki/Pr%C3%A9lude_%C3%A0_l%27apr%C3%A8s-midi_d%27un_faune%2C_CD_87_(Debussy%2C_Claude)" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] hover:border-[#0F6E6E] block">
-          <div class="font-bold text-[#0F6E6E]">IMSLP: פרטיטורה והקלטות ↗</div>
-          <div class="text-xs text-[#57615C] mt-1">תווים מלאים ותפקידי תזמורת</div>
-        </a>
-        <a href="https://ks15.imslp.org/files/imglnks/usimg/4/40/IMSLP14736-Debussy_-_Pr%C3%A9lude_%C3%A0_l'apr%C3%A8s-midi_d'un_faune_(orch._score).pdf" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-[#EAE4F8]/70 border border-[#D2C6F0] hover:border-[#4B369D] block">
-          <div class="font-bold text-[#4B369D]">פרטיטורה תזמורתית מלאה (PDF ישיר · IMSLP) ↗</div>
-          <div class="text-xs text-[#4A534E] mt-1">קובץ התווים המלא של התזמורת להקרנה או הורדה</div>
+        <a href="https://www.denverartmuseum.org/en/blog/monet-and-debussy-titans-impressionism" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] hover:border-[#0F6E6E] block">
+          <div class="font-bold text-[#0F6E6E]">Denver Art Museum: מונה ודביסי ↗</div>
+          <div class="text-xs text-[#57615C] mt-1">הקשר בין ציור אימפרסיוניסטי למוזיקה</div>
         </a>
         <a href="https://guarnerihall.org/debussy-and-symbolism/" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] hover:border-[#0F6E6E] block">
           <div class="font-bold text-[#0F6E6E]">Guarneri Hall: דביסי וסימבוליזם ↗</div>
@@ -1283,10 +1151,6 @@
         <a href="https://www.poetryintranslation.com/PITBR/French/Mallarme.php" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] hover:border-[#0F6E6E] block">
           <div class="font-bold text-[#0F6E6E]">Stéphane Mallarmé: השיר המלא ↗</div>
           <div class="text-xs text-[#57615C] mt-1">תרגום נגיש של „אחר הצהריים של פאון”</div>
-        </a>
-        <a href="https://files.baskercdn.com/sydneysymphony/files/DEBUSSY-Pr%C3%A9lude-%C3%A0-lapr%C3%A8s-midi-dun-faune-Meet-the-Music-2025.pdf" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] hover:border-[#0F6E6E] block">
-          <div class="font-bold text-[#0F6E6E]">Sydney Symphony Guide (PDF) ↗</div>
-          <div class="text-xs text-[#57615C] mt-1">מדריך האזנה לכיתה</div>
         </a>
         <a href="https://www.youtube.com/watch?v=EvnRC7tSX50" target="_blank" rel="noopener noreferrer" class="sm:col-span-2 p-3.5 rounded-xl bg-[#DDF2F0] border border-[#B5DFDA] hover:border-[#0F6E6E] block">
           <div class="font-bold text-[#0F6E6E]">YouTube: ליאונרד ברנשטיין מנצח על הפרלוד של דביסי ↗</div>
@@ -1314,133 +1178,86 @@
     </div>
   </div>
 
-  <!-- Send to Teacher Modal -->
-  <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-[#E5DFD2] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-xl">
-      <div class="flex items-center justify-between border-b border-[#E5DFD2] pb-3">
-        <div>
-          <span class="text-xs font-bold text-[#0F6E6E]">הגשת תוצר וסיכום למידה</span>
-          <h3 class="font-serif-he text-xl font-bold text-[#1F2421]">שליחת דוח התקדמות למורה</h3>
-        </div>
-        <button type="button" id="close-teacher-btn" class="px-3 py-1 rounded-lg bg-[#FAF7F0] border border-[#DCD4C6] text-xs font-bold">סגור ✕</button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="space-y-1">
-          <label for="teacher-student-name" class="block text-xs font-bold text-[#1F2421]">שם התלמיד/ה:</label>
-          <input id="teacher-student-name" type="text" placeholder="למשל: נועה לוי" class="w-full px-3 py-2 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-sm focus:outline-none focus:border-[#0F6E6E]" />
-        </div>
-        <div class="space-y-1">
-          <label for="teacher-student-class" class="block text-xs font-bold text-[#1F2421]">כיתה / קבוצה (אופציונלי):</label>
-          <input id="teacher-student-class" type="text" placeholder="למשל: י׳2 מגמת מוזיקה" class="w-full px-3 py-2 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-sm focus:outline-none focus:border-[#0F6E6E]" />
-        </div>
-      </div>
-
-      <div class="space-y-1">
-        <label for="teacher-email-input" class="block text-xs font-bold text-[#1F2421]">כתובת האימייל של המורה (אופציונלי לשליחה במייל):</label>
-        <input id="teacher-email-input" type="email" dir="ltr" placeholder="teacher@school.org" class="w-full px-3 py-2 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-sm text-left focus:outline-none focus:border-[#0F6E6E]" />
-      </div>
-
-      <div class="space-y-1">
-        <label for="teacher-student-note" class="block text-xs font-bold text-[#1F2421]">מחשבה או שאלה קצרה למורה:</label>
-        <textarea id="teacher-student-note" rows="2" placeholder="מה הפתיע אתכם בצליל של דביסי או בדימוי שיצרתם?" class="w-full px-3 py-2 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-sm focus:outline-none focus:border-[#0F6E6E]"></textarea>
-      </div>
-
-      <div class="space-y-1">
-        <label for="teacher-report-preview" class="block text-xs font-bold text-[#0F6E6E]">תצוגה מקדימה של הדוח שיישלח:</label>
-        <textarea id="teacher-report-preview" rows="7" readonly class="w-full p-3 rounded-xl bg-[#FAF7F0] border border-[#DCD4C6] text-xs text-[#1F2421] leading-relaxed"></textarea>
-      </div>
-
-      <div id="teacher-feedback-msg" class="text-xs font-bold text-[#0F6E6E] min-h-[18px]"></div>
-
-      <div class="flex flex-wrap items-center gap-2 pt-1">
-        <button type="button" id="teacher-send-email-btn" class="px-4 py-2.5 rounded-xl bg-[#0F6E6E] hover:bg-[#0B5555] text-white text-xs sm:text-sm font-semibold transition-colors">
-          שלח באימייל למורה
-        </button>
-        <button type="button" id="teacher-copy-report-btn" class="px-4 py-2.5 rounded-xl bg-[#DDF2F0] hover:bg-[#c5e8e4] text-[#0F6E6E] border border-[#B5DFDA] text-xs sm:text-sm font-semibold transition-colors">
-          העתק דוח (למשו״ב / קלאסרום / וואטסאפ)
-        </button>
-        <button type="button" id="teacher-download-btn" class="px-4 py-2.5 rounded-xl bg-[#FAF7F0] hover:bg-[#FDF0C9] text-[#1F2421] border border-[#DCD4C6] text-xs sm:text-sm font-medium transition-colors">
-          הורד כקובץ (.txt)
-        </button>
-      </div>
-    </div>
-  </div>
-
   <script>
     // =========================================================================
-    // CORE STATE, PERSISTENCE & NAVIGATION
+    // STATE & STORAGE MANAGEMENT (Unique action counting + safe localStorage)
     // =========================================================================
-    const STORAGE_KEY = 'debussy_faune_learning_state_v2';
+    const STORAGE_KEY = 'debussy_interactive_he_v2';
 
-    function defaultState() {
+    function createInitialState() {
       return {
-        orchestraExplored: [],
-        preludeVisited: [],
-        challengesDone: { identify: false, match: false, quiz: false },
-        accuracy: { identify: null, match: null, quiz: null },
-        cardsViewed: [],
-        cardsFlagged: [],
+        orchestraExplored: [], // out of 5 unique IDs
+        preludeVisited: [],    // explicit unique stages 0..4
+        challengesDone: {
+          identify: false,
+          match: false,
+          quiz: false
+        },
+        accuracy: {
+          identify: null,
+          match: null,
+          quiz: null
+        },
+        cardsViewed: [],       // out of 8 unique card IDs
+        cardsFlagged: [],      // flagged for practice
         nanoBananaDone: false
       };
     }
 
+    let appState = createInitialState();
+
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        return {
-          ...defaultState(),
-          ...parsed,
-          challengesDone: { ...defaultState().challengesDone, ...(parsed.challengesDone || {}) },
-          accuracy: { ...defaultState().accuracy, ...(parsed.accuracy || {}) }
-        };
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...createInitialState(), ...parsed };
+        }
       } catch (e) {
-        return defaultState();
+        // Fallback silently if storage is blocked
       }
     }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage errors
+      }
     }
 
-    let appState = loadState();
+    loadState();
+
+    // =========================================================================
+    // NAVIGATION TABS & DASHBOARD SYNC
+    // =========================================================================
+    const tabButtons = document.querySelectorAll('.nav-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
     let currentTab = 'dashboard';
 
-    function switchTab(tabId) {
-      if (typeof stopAllAudio === 'function') {
-        stopAllAudio(false);
-      }
-      if (typeof stopAutoPlay === 'function') {
-        stopAutoPlay();
-      }
-
-      currentTab = tabId;
-      document.querySelectorAll('.tab-panel').forEach((panel) => {
-        panel.classList.toggle('hidden', panel.id !== `panel-${tabId}`);
+    function switchTab(tabName) {
+      currentTab = tabName;
+      tabPanels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `panel-${tabName}`);
       });
-
-      document.querySelectorAll('.nav-tab').forEach((btn) => {
-        const active = btn.getAttribute('data-tab') === tabId;
-        btn.classList.toggle('nav-pill-active', active);
+      tabButtons.forEach((btn) => {
+        const active = btn.getAttribute('data-tab') === tabName;
         if (active) {
+          btn.classList.add('nav-pill-active');
           btn.classList.remove('bg-white', 'text-[#1F2421]');
         } else {
+          btn.classList.remove('nav-pill-active');
           btn.classList.add('bg-white', 'text-[#1F2421]');
         }
       });
 
-      if (tabId === 'prelude' && typeof markPreludeStage === 'function') {
-        markPreludeStage(currentStageIndex || 0);
+      if (tabName === 'prelude') {
+        markPreludeStage(currentStageIndex);
       }
-
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    document.querySelectorAll('.nav-tab').forEach((btn) => {
+    tabButtons.forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
     });
 
@@ -1448,632 +1265,130 @@
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-jump')));
     });
 
-    document.getElementById('continue-exploring-btn').addEventListener('click', () => {
-      if (appState.orchestraExplored.length < 5) switchTab('orchestra');
-      else if (appState.preludeVisited.length < 5) switchTab('prelude');
-      else if (!(appState.challengesDone.identify && appState.challengesDone.match && appState.challengesDone.quiz)) switchTab('challenges');
-      else if (appState.cardsViewed.length < 8) switchTab('flashcards');
-      else switchTab('nanobanana');
-    });
+    function getMilestoneStatus(doneCount, totalCount) {
+      if (doneCount <= 0) return { label: 'לא התחיל', cls: 'bg-white text-[#57615C] border-[#DCD4C6]' };
+      if (doneCount < totalCount) return { label: 'בתהליך', cls: 'bg-[#FDF0C9] text-[#7A590C] border-[#EAD59B]' };
+      return { label: 'הושלם', cls: 'bg-[#DDF2F0] text-[#0F6E6E] border-[#B5DFDA]' };
+    }
 
-    // Sources Modal
-    const sourcesModal = document.getElementById('sources-modal');
-    document.getElementById('open-sources-btn').addEventListener('click', () => sourcesModal.classList.remove('hidden'));
-    document.getElementById('close-sources-btn').addEventListener('click', () => sourcesModal.classList.add('hidden'));
-    sourcesModal.addEventListener('click', (e) => {
-      if (e.target === sourcesModal) sourcesModal.classList.add('hidden');
-    });
+    function updateDashboardUI() {
+      const orchCount = appState.orchestraExplored.length;
+      const prelCount = appState.preludeVisited.length;
+      const chalCount = Object.values(appState.challengesDone).filter(Boolean).length;
+      const cardCount = appState.cardsViewed.length;
+      const nbCount = appState.nanoBananaDone ? 1 : 0;
 
-    // Persistent Full-Piece Debussy Orchestral Player Controls
-    const DEBUSSY_EMBED_URL = 'https://www.youtube.com/embed/EvnRC7tSX50?rel=0';
-    const debussyDrawer = document.getElementById('debussy-player-drawer');
-    const debussyIframe = document.getElementById('debussy-yt-iframe');
-    const togglePlayerBtn = document.getElementById('toggle-debussy-player-btn');
+      const totalUnits = 5 + 5 + 3 + 8 + 1; // 22 unique milestones
+      const completedUnits = orchCount + prelCount + chalCount + cardCount + nbCount;
+      const pct = Math.round((completedUnits / totalUnits) * 100);
 
-    function openDebussyPlayer() {
-      if (typeof stopAllAudio === 'function') stopAllAudio(false);
-      if (debussyIframe && !debussyIframe.getAttribute('src')) {
-        debussyIframe.setAttribute('src', DEBUSSY_EMBED_URL);
+      // Ring & Header Badge
+      const circumference = 314.16;
+      const offset = circumference - (pct / 100) * circumference;
+      document.getElementById('overall-ring-circle').style.strokeDashoffset = offset;
+      document.getElementById('overall-percent-text').textContent = `${pct}%`;
+      document.getElementById('header-progress-badge').textContent = `התקדמות: ${pct}%`;
+
+      // Individual Bars
+      document.getElementById('bar-label-orchestra').textContent = `${orchCount}/5`;
+      document.getElementById('bar-fill-orchestra').style.width = `${(orchCount / 5) * 100}%`;
+      document.getElementById('orchestra-explored-count').textContent = `${orchCount}/5`;
+
+      document.getElementById('bar-label-prelude').textContent = `${prelCount}/5`;
+      document.getElementById('bar-fill-prelude').style.width = `${(prelCount / 5) * 100}%`;
+      document.getElementById('prelude-explored-count').textContent = `${prelCount}/5`;
+
+      document.getElementById('bar-label-challenges').textContent = `${chalCount}/3`;
+      document.getElementById('bar-fill-challenges').style.width = `${(chalCount / 3) * 100}%`;
+
+      document.getElementById('bar-label-flashcards').textContent = `${cardCount}/8`;
+      document.getElementById('bar-fill-flashcards').style.width = `${(cardCount / 8) * 100}%`;
+      document.getElementById('cards-viewed-count').textContent = `${cardCount}/8`;
+
+      document.getElementById('bar-label-nanobanana').textContent = `${nbCount}/1`;
+      document.getElementById('bar-fill-nanobanana').style.width = `${nbCount * 100}%`;
+
+      const nbBadge = document.getElementById('nb-milestone-badge');
+      if (nbCount === 1) {
+        nbBadge.textContent = 'הושלם (1/1)';
+        nbBadge.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-[#DDF2F0] text-[#0F6E6E] border border-[#B5DFDA]';
+      } else {
+        nbBadge.textContent = 'טרם הושלם (0/1)';
+        nbBadge.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-[#FAF7F0] text-[#57615C] border border-[#DCD4C6]';
       }
-      if (debussyDrawer) debussyDrawer.classList.remove('hidden');
-      if (togglePlayerBtn) togglePlayerBtn.textContent = '■ הסתר נגן (דביסי)';
-    }
 
-    function closeDebussyPlayer() {
-      if (debussyIframe) debussyIframe.setAttribute('src', '');
-      if (debussyDrawer) debussyDrawer.classList.add('hidden');
-      if (togglePlayerBtn) togglePlayerBtn.textContent = '🎵 נגן את היצירה (דביסי)';
-    }
-
-    function jumpToTraditionalScore() {
-      switchTab('orchestra');
-      setTimeout(() => {
-        const scoreEl = document.getElementById('flute-score-card');
-        if (scoreEl) scoreEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-    }
-
-    togglePlayerBtn.addEventListener('click', () => {
-      if (debussyDrawer.classList.contains('hidden')) openDebussyPlayer();
-      else closeDebussyPlayer();
-    });
-    document.getElementById('close-debussy-player-btn').addEventListener('click', closeDebussyPlayer);
-    document.getElementById('dashboard-play-debussy-btn').addEventListener('click', openDebussyPlayer);
-    document.getElementById('score-open-orchestra-player-btn').addEventListener('click', openDebussyPlayer);
-    document.getElementById('dashboard-goto-score-btn').addEventListener('click', jumpToTraditionalScore);
-    document.getElementById('player-goto-score-btn').addEventListener('click', jumpToTraditionalScore);
-
-    // Full Orchestral Score (IMSLP PDF) Drawer Controls
-    const IMSLP_SCORE_PDF_URL = "https://ks15.imslp.org/files/imglnks/usimg/4/40/IMSLP14736-Debussy_-_Pr%C3%A9lude_%C3%A0_l'apr%C3%A8s-midi_d'un_faune_(orch._score).pdf";
-    const imslpScoreDrawer = document.getElementById('imslp-score-drawer');
-    const imslpScoreIframe = document.getElementById('imslp-score-iframe');
-    const toggleImslpScoreBtn = document.getElementById('toggle-imslp-score-btn');
-
-    function openImslpScore() {
-      if (imslpScoreIframe && !imslpScoreIframe.getAttribute('src')) {
-        imslpScoreIframe.setAttribute('src', IMSLP_SCORE_PDF_URL);
-      }
-      if (imslpScoreDrawer) imslpScoreDrawer.classList.remove('hidden');
-      if (toggleImslpScoreBtn) toggleImslpScoreBtn.textContent = '📄 הסתר פרטיטורה (PDF)';
-    }
-
-    function closeImslpScore() {
-      if (imslpScoreDrawer) imslpScoreDrawer.classList.add('hidden');
-      if (toggleImslpScoreBtn) toggleImslpScoreBtn.textContent = '📄 פרטיטורה תזמורתית מלאה (PDF)';
-    }
-
-    if (toggleImslpScoreBtn) {
-      toggleImslpScoreBtn.addEventListener('click', () => {
-        if (imslpScoreDrawer.classList.contains('hidden')) openImslpScore();
-        else closeImslpScore();
+      // 5-Milestone Badges
+      const statuses = [
+        getMilestoneStatus(orchCount, 5),
+        getMilestoneStatus(prelCount, 5),
+        getMilestoneStatus(chalCount, 3),
+        getMilestoneStatus(cardCount, 8),
+        getMilestoneStatus(nbCount, 1)
+      ];
+      statuses.forEach((st, idx) => {
+        const el = document.getElementById(`ms-status-${idx + 1}`);
+        el.textContent = st.label;
+        el.className = `text-[11px] font-semibold px-2 py-0.5 rounded-full border ${st.cls}`;
       });
+
+      // Accuracy Chart
+      const accBadge = document.getElementById('quiz-accuracy-badge');
+      if (appState.accuracy.quiz !== null) {
+        accBadge.textContent = `ציון חידון: ${appState.accuracy.quiz}%`;
+        accBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-[#DDF2F0] text-[#0F6E6E] border border-[#B5DFDA]';
+      } else {
+        accBadge.textContent = 'טרם בוצע';
+        accBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-[#FAF7F0] text-[#57615C] border border-[#DCD4C6]';
+      }
+
+      ['identify', 'match', 'quiz'].forEach((key) => {
+        const val = appState.accuracy[key];
+        const txt = document.getElementById(`acc-${key}-text`);
+        const bar = document.getElementById(`acc-${key}-bar`);
+        if (val === null) {
+          txt.textContent = 'טרם בוצע';
+          bar.style.width = '0%';
+        } else {
+          txt.textContent = `${val}%`;
+          bar.style.width = `${val}%`;
+        }
+      });
+
+      saveState();
     }
-    const closeImslpScoreBtn = document.getElementById('close-imslp-score-btn');
-    if (closeImslpScoreBtn) {
-      closeImslpScoreBtn.addEventListener('click', closeImslpScore);
-    }
+
+    // Continue Exploring button -> next unfinished activity
+    document.getElementById('continue-exploring-btn').addEventListener('click', () => {
+      if (appState.orchestraExplored.length < 5) return switchTab('orchestra');
+      if (appState.preludeVisited.length < 5) return switchTab('prelude');
+      if (Object.values(appState.challengesDone).filter(Boolean).length < 3) return switchTab('challenges');
+      if (appState.cardsViewed.length < 8) return switchTab('flashcards');
+      if (!appState.nanoBananaDone) return switchTab('nanobanana');
+      switchTab('orchestra');
+    });
 
     // Reset Modal
     const resetModal = document.getElementById('reset-modal');
     document.getElementById('reset-progress-trigger').addEventListener('click', () => resetModal.classList.remove('hidden'));
     document.getElementById('cancel-reset-btn').addEventListener('click', () => resetModal.classList.add('hidden'));
     document.getElementById('confirm-reset-btn').addEventListener('click', () => {
-      appState = defaultState();
+      appState = createInitialState();
       saveState();
+      setArtworkImage('', '');
       resetModal.classList.add('hidden');
-      if (typeof renderFlashcards === 'function') renderFlashcards();
-      if (typeof initOrderExercise === 'function') initOrderExercise();
+      renderFlashcards();
+      initOrderExercise();
       updateDashboardUI();
     });
-    resetModal.addEventListener('click', (e) => {
-      if (e.target === resetModal) resetModal.classList.add('hidden');
-    });
 
-    function updateMilestoneBadge(elId, doneCount, totalCount) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      if (doneCount <= 0) {
-        el.textContent = 'לא התחיל';
-        el.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-[#57615C] border border-[#DCD4C6]';
-      } else if (doneCount < totalCount) {
-        el.textContent = 'בתהליך';
-        el.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FDF0C9] text-[#7A590C] border border-[#EAD59B]';
-      } else {
-        el.textContent = 'הושלם';
-        el.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#DDF2F0] text-[#0F6E6E] border border-[#B5DFDA]';
-      }
-    }
-
-    function updateDashboardUI() {
-      saveState();
-
-      const orchCount = appState.orchestraExplored.length;
-      const prelCount = appState.preludeVisited.length;
-      const chCount = (appState.challengesDone.identify ? 1 : 0) + (appState.challengesDone.match ? 1 : 0) + (appState.challengesDone.quiz ? 1 : 0);
-      const cardsCount = appState.cardsViewed.length;
-      const nbCount = appState.nanoBananaDone ? 1 : 0;
-
-      const totalUnits = 5 + 5 + 3 + 8 + 1; // 22 units
-      const doneUnits = orchCount + prelCount + chCount + cardsCount + nbCount;
-      const pct = Math.round((doneUnits / totalUnits) * 100);
-
-      // Ring & Header Badge
-      const circumference = 314.16;
-      const ringEl = document.getElementById('overall-ring-circle');
-      if (ringEl) ringEl.style.strokeDashoffset = circumference - (circumference * pct) / 100;
-      const pctText = document.getElementById('overall-percent-text');
-      if (pctText) pctText.textContent = `${pct}%`;
-      const headerBadge = document.getElementById('header-progress-badge');
-      if (headerBadge) headerBadge.textContent = `התקדמות: ${pct}%`;
-
-      // Milestones
-      updateMilestoneBadge('ms-status-1', orchCount, 5);
-      updateMilestoneBadge('ms-status-2', prelCount, 5);
-      updateMilestoneBadge('ms-status-3', chCount, 3);
-      updateMilestoneBadge('ms-status-4', cardsCount, 8);
-      updateMilestoneBadge('ms-status-5', nbCount, 1);
-
-      // Activity Bars
-      const setBar = (name, val, max) => {
-        const lbl = document.getElementById(`bar-label-${name}`);
-        const fill = document.getElementById(`bar-fill-${name}`);
-        if (lbl) lbl.textContent = `${val}/${max}`;
-        if (fill) fill.style.width = `${Math.round((val / max) * 100)}%`;
-      };
-      setBar('orchestra', orchCount, 5);
-      setBar('prelude', prelCount, 5);
-      setBar('challenges', chCount, 3);
-      setBar('flashcards', cardsCount, 8);
-      setBar('nanobanana', nbCount, 1);
-
-      // Tab-specific counters
-      const orchBadge = document.getElementById('orchestra-explored-count');
-      if (orchBadge) orchBadge.textContent = `${orchCount}/5`;
-      const prelBadge = document.getElementById('prelude-visited-count');
-      if (prelBadge) prelBadge.textContent = `${prelCount}/5`;
-      const cardsBadge = document.getElementById('cards-viewed-count');
-      if (cardsBadge) cardsBadge.textContent = `${cardsCount}/8`;
-      const nbBadge = document.getElementById('nb-milestone-badge');
-      if (nbBadge) {
-        nbBadge.textContent = nbCount ? 'הושלם ✓ (1/1)' : 'טרם הושלם (0/1)';
-        nbBadge.className = nbCount
-          ? 'text-xs font-bold px-3 py-1.5 rounded-full bg-[#DDF2F0] text-[#0F6E6E] border border-[#B5DFDA]'
-          : 'text-xs font-bold px-3 py-1.5 rounded-full bg-[#FAF7F0] text-[#57615C] border border-[#DCD4C6]';
-      }
-
-      // Accuracy Bars
-      const setAcc = (key, val) => {
-        const txt = document.getElementById(`acc-${key}-text`);
-        const bar = document.getElementById(`acc-${key}-bar`);
-        if (txt) txt.textContent = val === null ? 'טרם בוצע' : `${val}%`;
-        if (bar) bar.style.width = val === null ? '0%' : `${val}%`;
-      };
-      setAcc('identify', appState.accuracy.identify);
-      setAcc('match', appState.accuracy.match);
-      setAcc('quiz', appState.accuracy.quiz);
-
-      const quizBadge = document.getElementById('quiz-accuracy-badge');
-      if (quizBadge) {
-        if (appState.accuracy.quiz === null) {
-          quizBadge.textContent = 'טרם בוצע';
-          quizBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-[#FAF7F0] text-[#57615C] border border-[#DCD4C6]';
-        } else {
-          quizBadge.textContent = `${appState.accuracy.quiz}% דיוק`;
-          quizBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-[#DDF2F0] text-[#0F6E6E] border border-[#B5DFDA]';
-        }
-      }
-    }
+    // Sources Modal
+    const sourcesModal = document.getElementById('sources-modal');
+    document.getElementById('open-sources-btn').addEventListener('click', () => sourcesModal.classList.remove('hidden'));
+    document.getElementById('close-sources-btn').addEventListener('click', () => sourcesModal.classList.add('hidden'));
 
     // =========================================================================
-    // TAB 2: ORCHESTRA & SCORE EXPLORER + REAL-TIME ANIMATED FLUTE SCORE
+    // TAB 2: ORCHESTRA & SCORE EXPLORER
     // =========================================================================
-    // Built-in Web Audio Synthesizer for Debussy's Opening Flute Motif & Timbres
-    let audioCtx = null;
-    let spotAudioNodes = [];
-    let spotAudioTimer = null;
-
-    function getAudioContext() {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return null;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
-    }
-
-    function setGlobalAudioIndicator(isPlaying) {
-      const globalStopBtn = document.getElementById('global-stop-audio-btn');
-      if (globalStopBtn) {
-        globalStopBtn.classList.toggle('hidden', !isPlaying);
-      }
-      const prelBtn = document.getElementById('prelude-flute-audio-btn');
-      if (prelBtn) {
-        prelBtn.textContent = fluteIsPlaying ? '■ עצור מוטיב החליל' : '▶ האזן למוטיב החליל';
-      }
-      const nbBtn = document.getElementById('nb-flute-audio-btn');
-      if (nbBtn) {
-        nbBtn.textContent = fluteIsPlaying ? '■ עצור נגינת חליל' : '▶ האזן לפתיחת החליל (C♯–G♮) להשראה';
-      }
-    }
-
-    function stopSpotAudio() {
-      if (spotAudioTimer) {
-        clearTimeout(spotAudioTimer);
-        spotAudioTimer = null;
-      }
-      spotAudioNodes.forEach((n) => {
-        try { n.stop(); } catch (e) {}
-      });
-      spotAudioNodes = [];
-    }
-
-    function stopAllAudio(resetMsg = false) {
-      stopSpotAudio();
-      stopFluteScorePlayback(resetMsg);
-      setGlobalAudioIndicator(false);
-    }
-
-    document.getElementById('global-stop-audio-btn').addEventListener('click', () => {
-      stopAllAudio(false);
-      const statusEl = document.getElementById('score-status-text');
-      if (statusEl) statusEl.textContent = 'הנגינה נעצרה.';
-    });
-
-    // Real-time Animated Opening Flute Score (9/8: Bar 1 + Bar 2 downbeat)
-    const FLUTE_SCORE_NOTES = [
-      { name: 'C♯5', freq: 554.37, beatStart: 0.0, beatDur: 3.0, tiedTotalBeats: 4.5, x: 162, baseFill: '#0F6E6E', highlightFill: '#D97706' },
-      { name: 'C♯5 (קשור)', freq: 554.37, beatStart: 3.0, beatDur: 1.0, isTiedContinuation: true, x: 224, baseFill: '#0F6E6E', highlightFill: '#D97706' },
-      { name: 'C♯5 (קשור)', freq: 554.37, beatStart: 4.0, beatDur: 0.5, isTiedContinuation: true, x: 266, baseFill: '#0F6E6E', highlightFill: '#D97706' },
-      { name: 'B4', freq: 493.88, beatStart: 4.5, beatDur: 0.5, x: 304, baseFill: '#0F6E6E', highlightFill: '#0D9488' },
-      { name: 'A♯4', freq: 466.16, beatStart: 5.0, beatDur: 1 / 3, x: 358, baseFill: '#0F6E6E', highlightFill: '#0D9488' },
-      { name: 'A♮4', freq: 440.00, beatStart: 5.0 + 1 / 3, beatDur: 1 / 3, x: 408, baseFill: '#0F6E6E', highlightFill: '#0D9488' },
-      { name: 'G♯4', freq: 415.30, beatStart: 5.0 + 2 / 3, beatDur: 1 / 3, x: 456, baseFill: '#0F6E6E', highlightFill: '#0D9488' },
-      { name: 'G♮4', freq: 392.00, beatStart: 6.0, beatDur: 1.5, x: 518, baseFill: '#C94A38', highlightFill: '#DC2626' },
-      { name: 'A4', freq: 440.00, beatStart: 7.5, beatDur: 0.5, x: 582, baseFill: '#0F6E6E', highlightFill: '#0D9488' },
-      { name: 'B4', freq: 493.88, beatStart: 8.0, beatDur: 0.5, x: 626, baseFill: '#0F6E6E', highlightFill: '#0D9488' },
-      { name: 'B♯4', freq: 523.25, beatStart: 8.5, beatDur: 0.5, x: 672, baseFill: '#0F6E6E', highlightFill: '#0D9488' },
-      { name: 'C♯5', freq: 554.37, beatStart: 9.0, beatDur: 3.0, x: 752, baseFill: '#0F6E6E', highlightFill: '#D97706' }
-    ];
-
-    let fluteIsPlaying = false;
-    let fluteSlowTempo = true;
-    let fluteRafId = null;
-    let fluteActiveOscs = [];
-    let singleNoteTimeout = null;
-
-    function scheduleFluteTone(ctx, freq, startTime, duration, oscList) {
-      const mainOsc = ctx.createOscillator();
-      const harmonicOsc = ctx.createOscillator();
-      const lfo = ctx.createOscillator();
-      const lfoGain = ctx.createGain();
-      const harmonicGain = ctx.createGain();
-      const env = ctx.createGain();
-
-      mainOsc.type = 'sine';
-      mainOsc.frequency.setValueAtTime(freq, startTime);
-
-      harmonicOsc.type = 'triangle';
-      harmonicOsc.frequency.setValueAtTime(freq * 2, startTime);
-      harmonicGain.gain.setValueAtTime(0.08, startTime);
-
-      // Gentle expressive vibrato on longer notes
-      lfo.type = 'sine';
-      lfo.frequency.setValueAtTime(5.2, startTime);
-      lfoGain.gain.setValueAtTime(duration > 0.5 ? 2.4 : 0.6, startTime);
-      lfo.connect(lfoGain);
-      lfoGain.connect(mainOsc.frequency);
-
-      env.gain.setValueAtTime(0.0008, startTime);
-      env.gain.linearRampToValueAtTime(0.18, startTime + Math.min(0.09, duration * 0.25));
-      env.gain.setValueAtTime(0.16, startTime + Math.max(0.1, duration - 0.08));
-      env.gain.exponentialRampToValueAtTime(0.0008, startTime + duration + 0.08);
-
-      mainOsc.connect(env);
-      harmonicOsc.connect(harmonicGain);
-      harmonicGain.connect(env);
-      env.connect(ctx.destination);
-
-      mainOsc.start(startTime);
-      harmonicOsc.start(startTime);
-      lfo.start(startTime);
-
-      const stopTime = startTime + duration + 0.12;
-      mainOsc.stop(stopTime);
-      harmonicOsc.stop(stopTime);
-      lfo.stop(stopTime);
-
-      if (oscList) oscList.push(mainOsc, harmonicOsc, lfo);
-    }
-
-    function resetScoreVisuals() {
-      document.querySelectorAll('#flute-score-svg .score-note').forEach((g) => {
-        const idx = Number(g.getAttribute('data-note-idx'));
-        const note = FLUTE_SCORE_NOTES[idx];
-        const halo = g.querySelector('.note-halo');
-        const head = g.querySelector('.note-head');
-        const lbl = g.querySelector('.note-lbl');
-        if (halo) halo.setAttribute('opacity', '0');
-        if (head && note) head.setAttribute('fill', note.baseFill);
-        if (lbl) lbl.setAttribute('font-size', (idx === 1 || idx === 2) ? '10' : '11');
-      });
-      const playhead = document.getElementById('score-playhead');
-      if (playhead) playhead.setAttribute('opacity', '0');
-    }
-
-    function highlightScoreNote(activeIdx) {
-      document.querySelectorAll('#flute-score-svg .score-note').forEach((g) => {
-        const idx = Number(g.getAttribute('data-note-idx'));
-        const note = FLUTE_SCORE_NOTES[idx];
-        const halo = g.querySelector('.note-halo');
-        const head = g.querySelector('.note-head');
-        const lbl = g.querySelector('.note-lbl');
-        const isActive =
-          idx === activeIdx ||
-          (activeIdx === 1 && idx === 0) ||
-          (activeIdx === 2 && (idx === 0 || idx === 1));
-
-        if (halo) halo.setAttribute('opacity', isActive ? '0.38' : '0');
-        if (head && note) head.setAttribute('fill', isActive ? note.highlightFill : note.baseFill);
-        if (lbl) lbl.setAttribute('font-size', isActive ? '13' : ((idx === 1 || idx === 2) ? '10' : '11'));
-      });
-
-      const playhead = document.getElementById('score-playhead');
-      const activeNote = FLUTE_SCORE_NOTES[activeIdx];
-      if (playhead && activeNote) {
-        playhead.setAttribute('x1', String(activeNote.x));
-        playhead.setAttribute('x2', String(activeNote.x));
-        playhead.setAttribute('opacity', '0.85');
-      }
-    }
-
-    function stopFluteScorePlayback(resetMsg = false) {
-      fluteIsPlaying = false;
-      if (fluteRafId) {
-        cancelAnimationFrame(fluteRafId);
-        fluteRafId = null;
-      }
-      if (singleNoteTimeout) {
-        clearTimeout(singleNoteTimeout);
-        singleNoteTimeout = null;
-      }
-      fluteActiveOscs.forEach((osc) => {
-        try { osc.stop(); } catch (e) {}
-      });
-      fluteActiveOscs = [];
-      resetScoreVisuals();
-
-      const playIcon = document.getElementById('score-play-icon');
-      const playText = document.getElementById('score-play-text');
-      if (playIcon) playIcon.textContent = '▶';
-      if (playText) playText.textContent = 'נגן מוטיב החליל';
-      setGlobalAudioIndicator(false);
-      if (resetMsg) {
-        const statusEl = document.getElementById('score-status-text');
-        if (statusEl) statusEl.textContent = 'המוטיב הסתיים — לחצו שוב להאזנה חוזרת.';
-      }
-    }
-
-    function playAnimatedFluteScore() {
-      try {
-        if (fluteIsPlaying) {
-          stopFluteScorePlayback(false);
-          const statusEl = document.getElementById('score-status-text');
-          if (statusEl) statusEl.textContent = 'הנגינה נעצרה.';
-          return;
-        }
-
-        const ctx = getAudioContext();
-        if (!ctx) return;
-
-        stopAllAudio(false);
-        fluteIsPlaying = true;
-        setGlobalAudioIndicator(true);
-        const playIcon = document.getElementById('score-play-icon');
-        const playText = document.getElementById('score-play-text');
-        const statusEl = document.getElementById('score-status-text');
-        if (playIcon) playIcon.textContent = '■';
-        if (playText) playText.textContent = 'עצור נגינה';
-
-        // Eighth-note duration in seconds (slow learning vs original Très modéré)
-        const secPerEighth = fluteSlowTempo ? 0.62 : 0.44;
-        const startAudioTime = ctx.currentTime + 0.06;
-        const totalBeats = 12.0;
-        const totalDuration = totalBeats * secPerEighth;
-
-        // Schedule Audio (merge tied Note 0 + Note 1 + Note 2 into one continuous 4.5-eighth C#5)
-        FLUTE_SCORE_NOTES.forEach((n) => {
-          if (n.isTiedContinuation) return;
-          const durBeats = n.tiedTotalBeats || n.beatDur;
-          const noteStart = startAudioTime + n.beatStart * secPerEighth;
-          const noteDur = durBeats * secPerEighth;
-          scheduleFluteTone(ctx, n.freq, noteStart, noteDur, fluteActiveOscs);
-        });
-
-        // Frame-accurate real-time visual sync using AudioContext.currentTime
-        let lastLitIdx = -1;
-        function tick() {
-          if (!fluteIsPlaying) return;
-          const elapsed = ctx.currentTime - startAudioTime;
-
-          if (elapsed < 0) {
-            fluteRafId = requestAnimationFrame(tick);
-            return;
-          }
-
-          if (elapsed >= totalDuration) {
-            stopFluteScorePlayback(true);
-            return;
-          }
-
-          const currentBeat = elapsed / secPerEighth;
-          let activeIdx = 0;
-          for (let i = 0; i < FLUTE_SCORE_NOTES.length; i++) {
-            const n = FLUTE_SCORE_NOTES[i];
-            if (currentBeat >= n.beatStart && currentBeat < n.beatStart + n.beatDur) {
-              activeIdx = i;
-              break;
-            }
-          }
-
-          if (activeIdx !== lastLitIdx) {
-            lastLitIdx = activeIdx;
-            highlightScoreNote(activeIdx);
-            const activeNote = FLUTE_SCORE_NOTES[activeIdx];
-            if (statusEl && activeNote) {
-              const extra = activeIdx === 7 ? ' — הגעה לטריטון!' : (activeIdx === 0 || activeIdx === 11 ? ' — צליל הפתיחה' : '');
-              statusEl.textContent = `מתנגן כעת: ${activeNote.name}${extra}`;
-            }
-          }
-
-          fluteRafId = requestAnimationFrame(tick);
-        }
-
-        fluteRafId = requestAnimationFrame(tick);
-      } catch (e) {
-        stopFluteScorePlayback(false);
-      }
-    }
-
-    // Wire up Animated Score Controls & Clickable Notes
-    document.getElementById('score-play-btn').addEventListener('click', playAnimatedFluteScore);
-
-    document.getElementById('score-tempo-btn').addEventListener('click', (e) => {
-      fluteSlowTempo = !fluteSlowTempo;
-      e.target.textContent = fluteSlowTempo ? 'קצב: איטי ללמידה' : 'קצב: מקורי (Très modéré)';
-      if (fluteIsPlaying) {
-        stopFluteScorePlayback(false);
-        playAnimatedFluteScore();
-      }
-    });
-
-    document.querySelectorAll('#flute-score-svg .score-note').forEach((g) => {
-      g.addEventListener('click', () => {
-        try {
-          stopFluteScorePlayback(false);
-          const ctx = getAudioContext();
-          if (!ctx) return;
-          const idx = Number(g.getAttribute('data-note-idx'));
-          const note = FLUTE_SCORE_NOTES[idx];
-          if (!note) return;
-
-          highlightScoreNote(idx);
-          scheduleFluteTone(ctx, note.freq, ctx.currentTime + 0.02, 0.75, fluteActiveOscs);
-          const statusEl = document.getElementById('score-status-text');
-          if (statusEl) statusEl.textContent = `תו נבחר: ${note.name}`;
-
-          singleNoteTimeout = setTimeout(() => {
-            resetScoreVisuals();
-          }, 800);
-        } catch (e) {}
-      });
-    });
-
-    function playDebussyAudio(type) {
-      try {
-        if (type === 'flute') {
-          playAnimatedFluteScore();
-          return;
-        }
-        const ctx = getAudioContext();
-        if (!ctx) return;
-        stopAllAudio(false);
-        setGlobalAudioIndicator(true);
-        const now = ctx.currentTime;
-        let estDurationMs = 2400;
-
-        if (type === 'harp') {
-          // Whole-tone harp glissando shimmer
-          const freqs = [261.63, 293.66, 329.63, 369.99, 415.30, 466.16, 523.25, 587.33, 659.25, 739.99];
-          freqs.forEach((f, i) => {
-            const t = now + 0.04 + i * 0.09;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(f, t);
-            gain.gain.setValueAtTime(0.001, t);
-            gain.gain.linearRampToValueAtTime(0.14, t + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0008, t + 1.4);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(t);
-            osc.stop(t + 1.45);
-            spotAudioNodes.push(osc);
-          });
-          estDurationMs = 2400;
-        } else if (type === 'strings') {
-          // Muted parallel harmony (planing)
-          const chords = [
-            [277.18, 329.63, 415.30], // C#m
-            [293.66, 349.23, 440.00], // Dm
-            [329.63, 415.30, 493.88]  // E
-          ];
-          chords.forEach((chord, ci) => {
-            const t = now + 0.05 + ci * 0.95;
-            chord.forEach((f) => {
-              const osc = ctx.createOscillator();
-              const filter = ctx.createBiquadFilter();
-              const gain = ctx.createGain();
-              osc.type = 'sawtooth';
-              osc.frequency.setValueAtTime(f, t);
-              filter.type = 'lowpass';
-              filter.frequency.setValueAtTime(650, t); // Con sordino warmth
-              gain.gain.setValueAtTime(0.001, t);
-              gain.gain.linearRampToValueAtTime(0.055, t + 0.25);
-              gain.gain.exponentialRampToValueAtTime(0.001, t + 1.05);
-              osc.connect(filter);
-              filter.connect(gain);
-              gain.connect(ctx.destination);
-              osc.start(t);
-              osc.stop(t + 1.1);
-              spotAudioNodes.push(osc);
-            });
-          });
-          estDurationMs = 3100;
-        } else if (type === 'horns') {
-          // Warm pastoral horn call
-          const freqs = [246.94, 329.63, 369.99];
-          freqs.forEach((f, i) => {
-            const t = now + 0.05 + i * 0.55;
-            const osc = ctx.createOscillator();
-            const filter = ctx.createBiquadFilter();
-            const gain = ctx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(f, t);
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(520, t);
-            gain.gain.setValueAtTime(0.001, t);
-            gain.gain.linearRampToValueAtTime(0.11, t + 0.14);
-            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.85);
-            osc.connect(filter);
-            filter.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(t);
-            osc.stop(t + 0.9);
-            spotAudioNodes.push(osc);
-          });
-          estDurationMs = 2100;
-        } else if (type === 'crotales') {
-          // Silvery antique cymbals shimmer (high E6 & B6)
-          [1318.51, 1975.53].forEach((f, i) => {
-            const t = now + 0.05 + i * 0.45;
-            const osc = ctx.createOscillator();
-            const overtone = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            overtone.type = 'sine';
-            osc.frequency.setValueAtTime(f, t);
-            overtone.frequency.setValueAtTime(f * 2.756, t);
-            gain.gain.setValueAtTime(0.001, t);
-            gain.gain.linearRampToValueAtTime(0.11, t + 0.01);
-            gain.gain.exponentialRampToValueAtTime(0.0005, t + 2.1);
-            osc.connect(gain);
-            overtone.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(t);
-            overtone.start(t);
-            osc.stop(t + 2.15);
-            overtone.stop(t + 2.15);
-            spotAudioNodes.push(osc, overtone);
-          });
-          estDurationMs = 2650;
-        }
-
-        spotAudioTimer = setTimeout(() => {
-          spotAudioNodes = [];
-          setGlobalAudioIndicator(false);
-        }, estDurationMs);
-      } catch (e) {
-        // Ignore Web Audio errors on restricted devices
-      }
-    }
-
-    const spotAudioLabels = {
-      flute: 'השמע הדגמת צליל: חליל סולו (C♯–G♮)',
-      harp: 'השמע הדגמת צליל: גליסנדו נבל (טונים שלמים)',
-      strings: 'השמע הדגמת צליל: כלי קשת עמומים (Planing)',
-      horns: 'השמע הדגמת צליל: הד קרנות יער',
-      crotales: 'השמע הדגמת צליל: נצנוץ קרוטאלס בקודה'
-    };
-
     const orchestraData = {
       flute: {
         title: 'חליל צד סולו — נשימת הפתיחה',
@@ -2117,7 +1432,7 @@
       }
     };
 
-    let currentViewMode = 'timbre'; // 'timbre' | 'harmony'
+    let currentViewMode = 'timbre';
     let labelsVisible = true;
     let currentZoom = 1;
     let currentSpotKey = 'flute';
@@ -2143,10 +1458,6 @@
 
       document.getElementById('spot-title').textContent = item.title;
       document.getElementById('spot-tag').textContent = item.tag;
-      const audioLabel = document.getElementById('play-spot-audio-label');
-      if (audioLabel && spotAudioLabels[key]) {
-        audioLabel.textContent = spotAudioLabels[key];
-      }
       const badge = document.getElementById('spot-mode-badge');
 
       if (currentViewMode === 'timbre') {
@@ -2165,7 +1476,7 @@
     document.querySelectorAll('.hotspot-node').forEach((node) => {
       node.addEventListener('click', () => {
         const spot = node.getAttribute('data-spot');
-        renderOrchestraDetail(spot);
+        renderOrchestraDetail(spot, true);
 
         if (findChallengeActive) {
           const expected = findClues[findClueIndex].target;
@@ -2193,19 +1504,6 @@
       document.getElementById('mode-harmony-btn').className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#6E56CF] text-white transition-colors';
       document.getElementById('mode-timbre-btn').className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#FAF7F0] text-[#1F2421] border border-[#DCD4C6] hover:bg-[#DDF2F0] transition-colors';
       renderOrchestraDetail(currentSpotKey, false);
-    });
-
-    document.getElementById('play-spot-audio-btn').addEventListener('click', () => {
-      playDebussyAudio(currentSpotKey);
-    });
-    document.getElementById('stop-spot-audio-btn').addEventListener('click', () => {
-      stopAllAudio(false);
-    });
-    document.getElementById('prelude-flute-audio-btn').addEventListener('click', () => {
-      playDebussyAudio('flute');
-    });
-    document.getElementById('nb-flute-audio-btn').addEventListener('click', () => {
-      playDebussyAudio('flute');
     });
 
     document.getElementById('toggle-labels-btn').addEventListener('click', (e) => {
@@ -2236,7 +1534,6 @@
       applyZoom();
     });
 
-    // Find This Element controls
     document.getElementById('find-mode-toggle').addEventListener('click', (e) => {
       findChallengeActive = !findChallengeActive;
       e.target.textContent = findChallengeActive ? 'מצב חיפוש פעיל (לחצו על כלי)' : 'הפעל מצב חיפוש במפה';
@@ -2309,11 +1606,9 @@
       document.getElementById('stage-body').textContent = stage.body;
       document.getElementById('stage-cue').textContent = stage.cue;
 
-      // Update SVG arc progress
       const dashOffsets = [528, 396, 264, 132, 0];
       document.getElementById('prelude-arc-progress').style.strokeDashoffset = dashOffsets[idx];
 
-      // Highlight SVG nodes & pills
       document.querySelectorAll('.prelude-svg-node').forEach((node) => {
         const s = Number(node.getAttribute('data-stage'));
         const circle = node.querySelector('circle');
@@ -2817,7 +2112,6 @@
 
         const isFlagged = appState.cardsFlagged.includes(card.id);
 
-        // Front
         const front = document.createElement('div');
         front.className = `backface-hidden absolute inset-0 rounded-2xl border p-5 flex flex-col justify-between ${card.bg}`;
         front.innerHTML = `
@@ -2829,7 +2123,6 @@
           <div class="text-[11px] text-center opacity-75">לחצו או הקישו Enter</div>
         `;
 
-        // Back
         const back = document.createElement('div');
         back.className = 'backface-hidden rotate-y-180 absolute inset-0 rounded-2xl border border-[#DCD4C6] bg-white p-4 flex flex-col justify-between';
         back.innerHTML = `
@@ -2908,7 +2201,7 @@
     renderFlashcards();
 
     // =========================================================================
-    // TAB 7: NANO BANANA VISUAL PROMPT STUDIO + LIVE GEMINI API GENERATION
+    // TAB 7: NANO BANANA VISUAL PROMPT STUDIO + UPLOAD / DRAG / PASTE / API
     // =========================================================================
     const nbPresets = {
       glade: 'Impressionist oil painting inspired by the solo flute opening of Debussy’s Prélude à l’après-midi d’un faune: a solitary faun resting in a sunlit Mediterranean woodland glade in warm late afternoon, golden light filtering through leaves, soft dappled shadows, gentle painterly brushstrokes, dreamy Symbolist ambiguity, no sharp outlines.',
@@ -2918,6 +2211,8 @@
     };
 
     let currentPresetKey = 'glade';
+    let currentArtworkDataUrl = '';
+    const NB_ARTWORK_STORAGE_KEY = 'debussy_nb_artwork_v1';
 
     function updateEnglishPrompt() {
       const base = nbPresets[currentPresetKey] || nbPresets.glade;
@@ -2973,7 +2268,7 @@
         temp.select();
         document.execCommand('copy');
         document.body.removeChild(temp);
-        statusEl.textContent = 'הפרומפט הועתק ללוח! ניתן להדביק אותו כעת ב-Nano Banana.';
+        statusEl.textContent = 'הפרומפט הועתק ללוח! הדביקו אותו ב-Gemini / Nano Banana (חינם), והעלו או גררו לכאן את התמונה.';
         completeNanoBananaMilestone();
       } catch (err) {
         statusEl.textContent = 'ניתן לסמן את הטקסט ולהעתיק ידנית.';
@@ -2985,7 +2280,117 @@
       document.getElementById('nb-copy-status').textContent = 'תחנת סטודיו Nano Banana סומנה כהושלמה בלוח הבקרה.';
     });
 
-    // Live Image Generation via Gemini API (gemini-3.1-flash-image)
+    function setArtworkImage(dataUrl, statusText) {
+      currentArtworkDataUrl = dataUrl || '';
+      const frame = document.getElementById('nb-image-frame');
+      const removeBtn = document.getElementById('nb-remove-photo-btn');
+      const msg = document.getElementById('nb-api-message');
+
+      if (currentArtworkDataUrl) {
+        frame.innerHTML = `<img src="${currentArtworkDataUrl}" alt="תוצאה חזותית שנוצרה או הועלתה בהשראת פתיחת הפרלוד של דביסי" class="w-full h-full object-cover rounded-lg" />`;
+        frame.classList.remove('border-dashed');
+        if (removeBtn) removeBtn.classList.remove('hidden');
+        if (msg && statusText) msg.textContent = statusText;
+        completeNanoBananaMilestone();
+        try {
+          if (currentArtworkDataUrl.length < 1800000) {
+            localStorage.setItem(NB_ARTWORK_STORAGE_KEY, currentArtworkDataUrl);
+          }
+        } catch (e) {}
+      } else {
+        frame.innerHTML = `
+          <p class="text-sm font-semibold text-[#1F2421]">גררו לכאן את התמונה מ-Nano Banana</p>
+          <p class="text-xs text-[#57615C] mt-1 leading-relaxed">
+            או לחצו להעלאת קובץ תמונה מהמחשב / הדביקו מהלוח (Ctrl+V), או הפיקו תמונה ישירות.
+          </p>
+        `;
+        frame.classList.add('border-dashed');
+        if (removeBtn) removeBtn.classList.add('hidden');
+        if (msg) msg.textContent = '';
+        try {
+          localStorage.removeItem(NB_ARTWORK_STORAGE_KEY);
+        } catch (e) {}
+      }
+      refreshTeacherModalPreview();
+    }
+
+    function handleImageFile(file, sourceLabel) {
+      if (!file || !file.type || !file.type.startsWith('image/')) {
+        const msg = document.getElementById('nb-api-message');
+        if (msg) msg.textContent = 'נא לבחור או לגרור קובץ תמונה תקין (PNG, JPG, WebP).';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        setArtworkImage(
+          ev.target.result,
+          `התמונה התקבלה (${sourceLabel}) וצורפה אוטומטית להגשה למורה!`
+        );
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Upload button & click-to-upload on dropzone
+    const nbPhotoInput = document.getElementById('nb-photo-upload');
+    const nbImageFrame = document.getElementById('nb-image-frame');
+
+    document.getElementById('nb-upload-btn').addEventListener('click', () => nbPhotoInput.click());
+    nbImageFrame.addEventListener('click', () => nbPhotoInput.click());
+
+    nbPhotoInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleImageFile(e.target.files[0], 'העלאה מהמחשב');
+        nbPhotoInput.value = '';
+      }
+    });
+
+    document.getElementById('nb-remove-photo-btn').addEventListener('click', () => {
+      setArtworkImage('', '');
+    });
+
+    // Drag & Drop handlers on the preview frame
+    ['dragenter', 'dragover'].forEach((evtName) => {
+      nbImageFrame.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        nbImageFrame.classList.add('dropzone-active');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach((evtName) => {
+      nbImageFrame.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        nbImageFrame.classList.remove('dropzone-active');
+      });
+    });
+
+    nbImageFrame.addEventListener('drop', (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (file) {
+        handleImageFile(file, 'גרירה לדף');
+      }
+    });
+
+    // Clipboard Paste (Ctrl+V / Cmd+V) support when in Studio or Teacher Modal
+    window.addEventListener('paste', (e) => {
+      const teacherOpen = !document.getElementById('teacher-modal').classList.contains('hidden');
+      if (currentTab !== 'nanobanana' && !teacherOpen) return;
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type && item.type.startsWith('image/')) {
+          const blob = item.getAsFile();
+          if (blob) {
+            e.preventDefault();
+            handleImageFile(blob, 'הדבקה מהלוח');
+            break;
+          }
+        }
+      }
+    });
+
+    // Live Image Generation via Gemini API (works inside Preview; falls back cleanly on GitHub Pages)
     async function generateNanoBananaImage() {
       const promptText = document.getElementById('nb-english-prompt').value.trim();
       const frame = document.getElementById('nb-image-frame');
@@ -3017,51 +2422,37 @@
         }
       };
 
-      const delays = [1000, 2000, 4000];
       let success = false;
+      try {
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
 
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
-
+        if (response.ok) {
           const result = await response.json();
           const part = result?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
-
           if (part && part.inlineData?.data) {
             const imageUrl = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
-            frame.innerHTML = `<img src="${imageUrl}" alt="תוצאה חזותית שנוצרה ב-Nano Banana בהשראת פתיחת הפרלוד של דביסי" class="w-full h-full object-cover rounded-lg" />`;
-            msg.textContent = 'התמונה נוצרה בהצלחה! השוו בכיתה בין הדימוי החזותי לבין רכות החליל בפתיחה.';
-            completeNanoBananaMilestone();
+            setArtworkImage(imageUrl, 'התמונה נוצרה בהצלחה וצורפה אוטומטית להגשה למורה!');
             success = true;
-            break;
-          } else {
-            throw new Error('No image data returned');
-          }
-        } catch (err) {
-          if (attempt < delays.length) {
-            await new Promise((r) => setTimeout(r, delays[attempt]));
           }
         }
+      } catch (err) {
+        // Fallback below
       }
 
       if (!success) {
         frame.innerHTML = `
           <div class="space-y-2 p-2">
-            <p class="text-xs font-bold text-[#8F2E20]">החיבור הישיר למחולל התמונות אינו זמין בסביבה זו</p>
+            <p class="text-xs font-bold text-[#8F2E20]">הפקה ישירה אינה זמינה בדף סטטי</p>
             <p class="text-xs text-[#57615C] leading-relaxed">
-              ניתן להעתיק את הפרומפט באנגלית בלחיצה על „העתק פרומפט ללוח” ולהריץ אותו ישירות ב-Nano Banana או ב-Google AI Studio.
+              לחצו על „העתק פרומפט ללוח” → פתחו את Gemini / Nano Banana (חינם) → ולאחר מכן גררו, הדביקו (Ctrl+V) או העלו את התמונה לכאן.
             </p>
           </div>
         `;
-        msg.textContent = 'טיפ למורים: להפעלה ישירה באתר בית-ספרי ציבורי, מומלץ לחבר את הכפתור לשרת מתווך (Backend Proxy) השומר את מפתח ה-API בצד השרת.';
+        msg.textContent = 'ניתן להעלות או לגרור לכאן את התמונה שנוצרה ב-Nano Banana ולשלוח אותה למורה.';
       }
 
       genBtn.disabled = false;
@@ -3071,133 +2462,179 @@
     document.getElementById('nb-generate-btn').addEventListener('click', generateNanoBananaImage);
 
     // =========================================================================
-    // SEND TO TEACHER MODAL & SUMMARY REPORT BUILDER
+    // SEND TO TEACHER MODAL (INCLUDES EMBEDDED PHOTO IN PDF & HTML HOMEWORK)
     // =========================================================================
     const teacherModal = document.getElementById('teacher-modal');
-    const teacherEmailKey = 'debussy_teacher_email_v1';
 
-    function buildTeacherReportText() {
-      const studentName = document.getElementById('teacher-student-name').value.trim() || 'תלמיד/ה';
-      const studentClass = document.getElementById('teacher-student-class').value.trim();
-      const studentNote = document.getElementById('teacher-student-note').value.trim();
-      const hePrompt = document.getElementById('nb-hebrew-input').value.trim();
-      const enPrompt = document.getElementById('nb-english-prompt').value.trim();
-
-      const orchCount = appState.orchestraExplored.length;
-      const prelCount = appState.preludeVisited.length;
-      const chCount = (appState.challengesDone.identify ? 1 : 0) + (appState.challengesDone.match ? 1 : 0) + (appState.challengesDone.quiz ? 1 : 0);
-      const cardsCount = appState.cardsViewed.length;
-      const nbCount = appState.nanoBananaDone ? 1 : 0;
-      const pct = Math.round(((orchCount + prelCount + chCount + cardsCount + nbCount) / 22) * 100);
-
-      const fmtAcc = (v) => (v === null ? 'טרם בוצע' : `${v}%`);
-      const flaggedTerms = appState.cardsFlagged
-        .map((id) => flashcardsData.find((c) => c.id === id)?.term)
-        .filter(Boolean);
-
-      const lines = [
-        `דוח למידה — לגלות את דביסי („פרלוד לאחר הצהריים של פאון”)`,
-        `==================================================`,
-        `שם התלמיד/ה: ${studentName}${studentClass ? ` | כיתה: ${studentClass}` : ''}`,
-        `התקדמות כללית במסלול: ${pct}%`,
-        ``,
-        `פירוט תחנות:`,
-        `• מפת התזמורת והפרטיטורה: ${orchCount}/5 מוקדים`,
-        `• מסע בעקבות הפרלוד: ${prelCount}/5 תחנות`,
-        `• אתגר 1 (זיהוי מושגים): ${fmtAcc(appState.accuracy.identify)}`,
-        `• אתגר 2 (התאמת טכניקות): ${fmtAcc(appState.accuracy.match)}`,
-        `• אתגר 3 (חידון מהיר): ${fmtAcc(appState.accuracy.quiz)}`,
-        `• כרטיסיות חזרה שנצפו: ${cardsCount}/8${flaggedTerms.length ? ` (מסומנות לתרגול: ${flaggedTerms.join(', ')})` : ''}`,
-        `• סטודיו חזותי (Nano Banana): ${nbCount ? 'הושלם' : 'טרם הושלם'}`,
-        ``,
-        `תוצר חזותי / פרומפט:`,
-        hePrompt ? `תיאור אישי בעברית: ${hePrompt}` : `תיאור אישי בעברית: (לא הוזן)`,
-        `פרומפט באנגלית: ${enPrompt}`
-      ];
-
-      if (studentNote) {
-        lines.push('', `הערה למורה:`, studentNote);
-      }
-
-      return lines.join('\n');
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function refreshTeacherReportPreview() {
-      document.getElementById('teacher-report-preview').value = buildTeacherReportText();
+    function buildTeacherSummaryText() {
+      const name = document.getElementById('student-name-input').value.trim() || 'ללא שם';
+      const cls = document.getElementById('student-class-input').value.trim() || 'לא צוינה';
+      const note = document.getElementById('student-note-input').value.trim();
+      const heReflection = document.getElementById('nb-hebrew-input').value.trim() || 'לא הוזן';
+      const engPrompt = document.getElementById('nb-english-prompt').value.trim();
+
+      const orch = appState.orchestraExplored.length;
+      const prel = appState.preludeVisited.length;
+      const chal = Object.values(appState.challengesDone).filter(Boolean).length;
+      const cards = appState.cardsViewed.length;
+      const nb = appState.nanoBananaDone ? 1 : 0;
+      const pct = Math.round(((orch + prel + chal + cards + nb) / 22) * 100);
+      const quizScore = appState.accuracy.quiz !== null ? `${appState.accuracy.quiz}%` : 'טרם בוצע';
+
+      return [
+        `הגשת פעילות: לגלות את דביסי — פרלוד לאחר הצהריים של פאון`,
+        `תלמיד/ה: ${name} | כיתה: ${cls}`,
+        `התקדמות כללית: ${pct}%`,
+        `- מפת התזמורת: ${orch}/5 | מסע בפרלוד: ${prel}/5 | אתגרים: ${chal}/3 (חידון: ${quizScore}) | כרטיסיות: ${cards}/8`,
+        `תיאור אישי בעברית (חליל הפתיחה): ${heReflection}`,
+        `פרומפט Nano Banana באנגלית: ${engPrompt}`,
+        `תמונה מצורפת: ${currentArtworkDataUrl ? 'כן (מצורפת בדף ההגשה / PDF)' : 'טרם צורפה תמונה'}`,
+        note ? `הערה אישית למורה: ${note}` : ''
+      ].filter(Boolean).join('\n');
+    }
+
+    function buildHomeworkHtmlFragment() {
+      const name = escapeHtml(document.getElementById('student-name-input').value.trim() || 'ללא שם');
+      const cls = escapeHtml(document.getElementById('student-class-input').value.trim() || 'לא צוינה');
+      const note = escapeHtml(document.getElementById('student-note-input').value.trim());
+      const heReflection = escapeHtml(document.getElementById('nb-hebrew-input').value.trim() || 'לא הוזן');
+      const engPrompt = escapeHtml(document.getElementById('nb-english-prompt').value.trim());
+      const dateStr = new Date().toLocaleDateString('he-IL');
+
+      const orch = appState.orchestraExplored.length;
+      const prel = appState.preludeVisited.length;
+      const chal = Object.values(appState.challengesDone).filter(Boolean).length;
+      const cards = appState.cardsViewed.length;
+      const nb = appState.nanoBananaDone ? 1 : 0;
+      const pct = Math.round(((orch + prel + chal + cards + nb) / 22) * 100);
+      const quizScore = appState.accuracy.quiz !== null ? `${appState.accuracy.quiz}%` : 'טרם בוצע';
+
+      const imgHtml = currentArtworkDataUrl
+        ? `<div style="margin-top:16px;text-align:center;"><img src="${currentArtworkDataUrl}" alt="תוצר חזותי דביסי" style="max-width:100%;max-height:380px;border-radius:12px;border:1px solid #DCD4C6;" /></div>`
+        : `<p style="color:#57615C;font-size:13px;margin-top:8px;">לא צורפה תמונה להגשה זו.</p>`;
+
+      return `
+        <div style="border-bottom:2px solid #0F6E6E;padding-bottom:12px;margin-bottom:16px;">
+          <h1 style="font-size:22px;margin:0;color:#0F6E6E;">הגשת עבודה: לגלות את דביסי — פרלוד לאחר הצהריים של פאון</h1>
+          <p style="margin:6px 0 0;font-size:14px;color:#4A534E;"><strong>תלמיד/ה:</strong> ${name} &nbsp;|&nbsp; <strong>כיתה:</strong> ${cls} &nbsp;|&nbsp; <strong>תאריך:</strong> ${dateStr}</p>
+        </div>
+        <div style="background:#FAF7F0;border:1px solid #E5DFD2;border-radius:12px;padding:14px;margin-bottom:16px;font-size:14px;">
+          <strong>סיכום התקדמות (${pct}%):</strong>
+          מפת התזמורת: ${orch}/5 · מסע בפרלוד: ${prel}/5 · אתגרים: ${chal}/3 (ציון חידון: ${quizScore}) · כרטיסיות: ${cards}/8
+        </div>
+        <div style="margin-bottom:14px;font-size:14px;line-height:1.6;">
+          <p><strong>תיאור אישי בעברית לפתיחת החליל:</strong> ${heReflection}</p>
+          <p><strong>פרומפט Nano Banana (אנגלית):</strong></p>
+          <p dir="ltr" style="background:#FAF7F0;border:1px solid #DCD4C6;padding:10px;border-radius:8px;font-size:13px;text-align:left;">${engPrompt}</p>
+          ${note ? `<p><strong>רפלקציה למורה:</strong> ${note}</p>` : ''}
+        </div>
+        <div>
+          <strong style="font-size:15px;color:#0F6E6E;">הדימוי החזותי שנוצר בהשראת דביסי:</strong>
+          ${imgHtml}
+        </div>
+      `;
+    }
+
+    function refreshTeacherModalPreview() {
+      const summaryEl = document.getElementById('teacher-summary-text');
+      const artPreview = document.getElementById('teacher-artwork-preview');
+      if (summaryEl) summaryEl.textContent = buildTeacherSummaryText();
+      if (artPreview) {
+        if (currentArtworkDataUrl) {
+          artPreview.innerHTML = `<img src="${currentArtworkDataUrl}" alt="תמונה מצורפת להגשה" class="max-h-56 w-auto rounded-lg object-contain" />`;
+        } else {
+          artPreview.innerHTML = `<span class="text-xs text-[#57615C]">טרם צורפה תמונה. העלו או גררו תמונה בסטודיו Nano Banana (או לחצו „החלף / העלה תמונה” כאן).</span>`;
+        }
+      }
     }
 
     function openTeacherModal() {
-      try {
-        const savedEmail = localStorage.getItem(teacherEmailKey);
-        if (savedEmail && !document.getElementById('teacher-email-input').value) {
-          document.getElementById('teacher-email-input').value = savedEmail;
-        }
-      } catch (e) {}
-      document.getElementById('teacher-feedback-msg').textContent = '';
-      refreshTeacherReportPreview();
+      refreshTeacherModalPreview();
+      document.getElementById('teacher-action-status').textContent = '';
       teacherModal.classList.remove('hidden');
     }
 
-    document.getElementById('open-teacher-btn').addEventListener('click', openTeacherModal);
-    document.getElementById('dashboard-teacher-btn').addEventListener('click', openTeacherModal);
-    document.getElementById('close-teacher-btn').addEventListener('click', () => teacherModal.classList.add('hidden'));
-    teacherModal.addEventListener('click', (e) => {
-      if (e.target === teacherModal) teacherModal.classList.add('hidden');
+    document.getElementById('open-teacher-modal-btn').addEventListener('click', openTeacherModal);
+    document.getElementById('dash-teacher-modal-btn').addEventListener('click', openTeacherModal);
+    document.getElementById('nb-send-teacher-btn').addEventListener('click', openTeacherModal);
+    document.getElementById('close-teacher-modal-btn').addEventListener('click', () => teacherModal.classList.add('hidden'));
+    document.getElementById('teacher-quick-upload-btn').addEventListener('click', () => nbPhotoInput.click());
+
+    ['student-name-input', 'student-class-input', 'student-note-input'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', refreshTeacherModalPreview);
     });
 
-    ['teacher-student-name', 'teacher-student-class', 'teacher-student-note'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', refreshTeacherReportPreview);
+    // Download self-contained HTML homework file WITH the embedded photo
+    document.getElementById('teacher-download-html-btn').addEventListener('click', () => {
+      const name = (document.getElementById('student-name-input').value.trim() || 'student').replace(/[^\w\u0590-\u05FF-]+/g, '_');
+      const fullHtml = `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="UTF-8"><title>הגשה - דביסי - ${escapeHtml(name)}</title></head><body style="font-family:Arial,sans-serif;max-width:760px;margin:28px auto;padding:20px;color:#1F2421;">${buildHomeworkHtmlFragment()}</body></html>`;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `debussy-homework-${name}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      document.getElementById('teacher-action-status').textContent = 'קובץ ההגשה (כולל התמונה!) ירד למחשב — ניתן לשלוח אותו למורה במייל, בקלאסרום או במשו״ב.';
     });
 
-    document.getElementById('teacher-email-input').addEventListener('input', (e) => {
-      try {
-        localStorage.setItem(teacherEmailKey, e.target.value.trim());
-      } catch (err) {}
+    // Print / Save as PDF WITH the embedded photo
+    document.getElementById('teacher-print-pdf-btn').addEventListener('click', () => {
+      const sheet = document.getElementById('printable-homework-sheet');
+      sheet.innerHTML = buildHomeworkHtmlFragment();
+      window.print();
     });
 
-    document.getElementById('teacher-send-email-btn').addEventListener('click', () => {
-      const email = document.getElementById('teacher-email-input').value.trim();
-      const studentName = document.getElementById('teacher-student-name').value.trim() || 'תלמיד/ה';
-      const subject = `דוח למידה על דביסי — ${studentName}`;
-      const body = buildTeacherReportText();
-      const mailtoUrl = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailtoUrl;
-      document.getElementById('teacher-feedback-msg').textContent = 'נפתחה טיוטת אימייל עם הדוח המלא לשליחה למורה.';
-    });
-
-    document.getElementById('teacher-copy-report-btn').addEventListener('click', () => {
-      const reportText = buildTeacherReportText();
-      const fb = document.getElementById('teacher-feedback-msg');
+    // Copy text summary
+    document.getElementById('teacher-copy-summary-btn').addEventListener('click', () => {
+      const text = buildTeacherSummaryText();
+      const status = document.getElementById('teacher-action-status');
       try {
         const temp = document.createElement('textarea');
-        temp.value = reportText;
+        temp.value = text;
         temp.style.position = 'fixed';
         temp.style.opacity = '0';
         document.body.appendChild(temp);
         temp.select();
         document.execCommand('copy');
         document.body.removeChild(temp);
-        fb.textContent = 'הדוח הועתק ללוח! ניתן להדביק ולשלוח למורה במשו״ב, קלאסרום או וואטסאפ.';
-      } catch (err) {
-        fb.textContent = 'ניתן לסמן את הטקסט בתיבת הדוח ולהעתיק ידנית.';
+        status.textContent = 'הסיכום הועתק ללוח!';
+      } catch (e) {
+        status.textContent = 'לא ניתן להעתיק אוטומטית — ניתן לסמן ולהעתיק ידנית.';
       }
     });
 
-    document.getElementById('teacher-download-btn').addEventListener('click', () => {
-      const studentName = document.getElementById('teacher-student-name').value.trim() || 'student';
-      const blob = new Blob([buildTeacherReportText()], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `debussy-report-${studentName.replace(/\s+/g, '-')}.txt`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      document.getElementById('teacher-feedback-msg').textContent = 'קובץ הסיכום הורד למחשב.';
+    // Open email draft pre-addressed to teacher
+    document.getElementById('teacher-mailto-btn').addEventListener('click', () => {
+      const email = document.getElementById('teacher-email-input').value.trim() || 'dangang10@gmail.com';
+      const name = document.getElementById('student-name-input').value.trim() || 'תלמיד/ה';
+      const subject = encodeURIComponent(`הגשת פעילות דביסי — ${name}`);
+      const body = encodeURIComponent(buildTeacherSummaryText());
+      window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
+      document.getElementById('teacher-action-status').textContent = currentArtworkDataUrl
+        ? 'נפתחה טיוטת מייל. טיפ: לשליחת התמונה יחד עם הסיכום, צרפו את קובץ ה-HTML או ה-PDF שהורדתם.'
+        : 'נפתחה טיוטת מייל למורה.';
     });
 
-    // Initialize UI on load
+    // Load saved artwork if present
+    try {
+      const savedArt = localStorage.getItem(NB_ARTWORK_STORAGE_KEY);
+      if (savedArt && savedArt.startsWith('data:image/')) {
+        setArtworkImage(savedArt, 'התמונה השמורה שלך נטענה ומוכנה להגשה למורה.');
+      }
+    } catch (e) {}
+
+    // Initialize UI on load (without prematurely marking Flute as explored)
     renderOrchestraDetail('flute', false);
     renderPreludeStage(0);
     selectEra('1876');
