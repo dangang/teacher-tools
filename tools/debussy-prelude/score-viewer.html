@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>פרטיטורה מלאה + האזנה — פרלוד לאחר הצהריים של פאון (דביסי)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #26292B;
+      color: #F5F2EB;
+      font-family: 'Heebo', 'Assistant', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-serif-he {
+      font-family: 'Frank Ruhl Libre', Georgia, serif;
+    }
+    input[type="range"].audio-seek {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].audio-seek::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #424B47;
+    }
+    input[type="range"].audio-seek::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 14px;
+      width: 14px;
+      border-radius: 50%;
+      background: #FDF0C9;
+      border: 2px solid #0F6E6E;
+      margin-top: -4px;
+    }
+    input[type="range"].audio-seek::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #424B47;
+    }
+    input[type="range"].audio-seek::-moz-range-thumb {
+      height: 14px;
+      width: 14px;
+      border-radius: 50%;
+      background: #FDF0C9;
+      border: 2px solid #0F6E6E;
+    }
+    /* Visually hidden via clip-path while kept mounted in viewport so audio plays uninterrupted */
+    .yt-hidden-offscreen {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .yt-visible-floating {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      width: 320px;
+      z-index: 50;
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Slim Single-Row Sticky Control Bar (Stays pinned even in Full Screen) -->
+  <header class="sticky top-0 z-40 bg-[#1B201E]/95 backdrop-blur-md border-b border-[#343C38] shadow-md">
+    <div class="max-w-[1600px] mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+
+      <!-- Left/Start Group: Back + Audio Transport -->
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="./" title="חזרה לדף הפעילות" class="px-2.5 py-1.5 rounded-lg bg-[#2B3330] hover:bg-[#38423E] text-xs font-semibold text-[#DDF2F0] border border-[#424D48] transition-colors">
+          → חזרה
+        </a>
+
+        <!-- Dedicated Audio Controls (YouTube IFrame API) -->
+        <div class="flex items-center gap-1.5 bg-[#252C29] rounded-xl px-2 py-1 border border-[#3B4541]">
+          <button type="button" id="play-pause-btn" class="px-3 py-1 rounded-lg bg-[#0F6E6E] hover:bg-[#138585] text-white text-xs font-bold transition-colors flex items-center gap-1.5 min-w-[78px] justify-center">
+            <span id="play-pause-icon">▶</span>
+            <span id="play-pause-text">נגן</span>
+          </button>
+
+          <button type="button" id="stop-btn" title="עצור ואפס להתחלה" class="px-2.5 py-1 rounded-lg bg-[#C94A38] hover:bg-[#a93b2c] text-white text-xs font-bold transition-colors">
+            ■ עצור
+          </button>
+
+          <button type="button" id="rew-btn" title="אחורה 15 שניות" class="px-2 py-1 rounded-lg bg-[#2F3834] hover:bg-[#3C4742] text-[11px] font-semibold text-[#DDF2F0] transition-colors">
+            15−
+          </button>
+          <button type="button" id="fwd-btn" title="קדימה 15 שניות" class="px-2 py-1 rounded-lg bg-[#2F3834] hover:bg-[#3C4742] text-[11px] font-semibold text-[#DDF2F0] transition-colors">
+            +15
+          </button>
+
+          <!-- Timeline Scrub Bar (LTR) -->
+          <div class="flex items-center gap-2 px-1" dir="ltr">
+            <input type="range" id="seek-bar" min="0" max="100" value="0" step="0.5" class="audio-seek w-24 sm:w-36" aria-label="מיקום ביצירה" />
+            <span id="time-display" class="text-[11px] font-mono text-[#FDF0C9] min-w-[78px] text-center">0:00 / 0:00</span>
+          </div>
+
+          <button type="button" id="toggle-video-btn" title="הצג או הסתר חלון וידאו צף" class="px-2.5 py-1 rounded-lg bg-[#FDF0C9] hover:bg-[#f5e2aa] text-[#7A590C] text-xs font-bold transition-colors">
+            🎬 וידאו
+          </button>
+        </div>
+      </div>
+
+      <!-- Right/End Group: Page Nav + Zoom + True Full Screen -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex items-center gap-1 bg-[#252C29] rounded-xl p-1 border border-[#3B4541]">
+          <button type="button" id="prev-page-btn" title="עמוד קודם (חץ ימינה)" class="px-2.5 py-1 rounded-lg hover:bg-[#38423E] text-xs font-bold text-white transition-colors">
+            → קודם
+          </button>
+          <span id="page-indicator" class="px-2 text-xs font-bold text-[#FDF0C9] min-w-[74px] text-center">עמוד 1 / —</span>
+          <button type="button" id="next-page-btn" title="עמוד הבא (חץ שמאלה)" class="px-2.5 py-1 rounded-lg hover:bg-[#38423E] text-xs font-bold text-white transition-colors">
+            הבא ←
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1 bg-[#252C29] rounded-xl p-1 border border-[#3B4541]">
+          <button type="button" id="zoom-out-btn" title="הקטן" class="px-2 py-1 rounded-lg hover:bg-[#38423E] text-xs font-bold text-white">−</button>
+          <span id="zoom-label" class="px-1 text-xs font-semibold text-[#DDF2F0] min-w-[40px] text-center">100%</span>
+          <button type="button" id="zoom-in-btn" title="הגדל" class="px-2 py-1 rounded-lg hover:bg-[#38423E] text-xs font-bold text-white">+</button>
+        </div>
+
+        <button type="button" id="fullscreen-btn" title="מעבר למסך מלא (מקש F)" class="px-3 py-1.5 rounded-xl bg-[#EAE4F8] hover:bg-[#dcd3f3] text-[#4B369D] text-xs font-bold transition-colors">
+          ⛶ מסך מלא
+        </button>
+
+        <a href="debussy-faune-score.pdf" target="_blank" rel="noopener noreferrer" title="הורד או פתח קובץ PDF" class="px-2.5 py-1.5 rounded-xl bg-[#2B3330] hover:bg-[#38423E] text-xs font-medium text-[#DDF2F0] border border-[#424D48] transition-colors">
+          PDF ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Viewport Score Workspace -->
+  <main class="flex-1 w-full flex flex-col items-center px-3 py-4 overflow-auto">
+    <div id="status-msg" class="text-sm font-semibold text-[#FDF0C9] py-12">טוען את הפרטיטורה התזמורתית המלאה...</div>
+    <canvas id="score-canvas" class="hidden bg-white rounded-lg shadow-2xl max-w-full"></canvas>
+
+    <!-- Bottom Page Controls for convenience after scrolling down -->
+    <div id="bottom-nav" class="hidden mt-4 mb-4 flex items-center gap-3">
+      <button type="button" id="prev-page-bottom-btn" class="px-4 py-2 rounded-xl bg-[#1B201E] hover:bg-[#2B3330] text-xs font-bold text-white border border-[#424D48] transition-colors">
+        → עמוד קודם
+      </button>
+      <span id="page-indicator-bottom" class="text-xs font-bold text-[#FDF0C9]">עמוד 1 / —</span>
+      <button type="button" id="next-page-bottom-btn" class="px-4 py-2 rounded-xl bg-[#0F6E6E] hover:bg-[#138585] text-xs font-bold text-white transition-colors">
+        עמוד הבא ←
+      </button>
+    </div>
+  </main>
+
+  <!-- Optional Floating 16:9 Video Pop-out (Kept mounted offscreen when hidden so audio plays reliably) -->
+  <div id="yt-floating-panel" class="yt-hidden-offscreen rounded-xl overflow-hidden bg-[#171B19] border border-[#424D48] shadow-2xl">
+    <div class="flex items-center justify-between px-3 py-1.5 bg-[#1B201E] border-b border-[#343C38] text-[11px]">
+      <span class="font-bold text-[#FDF0C9]">ביצוע: בוסטון / ברנשטיין</span>
+      <div class="flex items-center gap-2">
+        <a href="https://www.youtube.com/watch?v=EvnRC7tSX50" target="_blank" rel="noopener noreferrer" class="text-[#DDF2F0] hover:underline">YouTube ↗</a>
+        <button type="button" id="hide-video-btn" class="text-white/80 hover:text-white font-bold px-1">✕</button>
+      </div>
+    </div>
+    <div class="w-[320px] h-[180px] bg-black">
+      <div id="yt-player-mount" class="w-full h-full"></div>
+    </div>
+  </div>
+
+  <!-- YouTube IFrame Player API loaded dynamically after callback registration -->
+  <script>
+    const PDF_URL = 'debussy-faune-score.pdf';
+    const YT_VIDEO_ID = 'EvnRC7tSX50';
+
+    // DOM Elements
+    const canvas = document.getElementById('score-canvas');
+    const statusMsg = document.getElementById('status-msg');
+    const pageIndicator = document.getElementById('page-indicator');
+    const pageIndicatorBottom = document.getElementById('page-indicator-bottom');
+    const bottomNav = document.getElementById('bottom-nav');
+    const zoomLabel = document.getElementById('zoom-label');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const playPauseIcon = document.getElementById('play-pause-icon');
+    const playPauseText = document.getElementById('play-pause-text');
+    const stopBtn = document.getElementById('stop-btn');
+    const rewBtn = document.getElementById('rew-btn');
+    const fwdBtn = document.getElementById('fwd-btn');
+    const seekBar = document.getElementById('seek-bar');
+    const timeDisplay = document.getElementById('time-display');
+    const toggleVideoBtn = document.getElementById('toggle-video-btn');
+    const hideVideoBtn = document.getElementById('hide-video-btn');
+    const ytFloatingPanel = document.getElementById('yt-floating-panel');
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
+
+    // =========================================================================
+    // YOUTUBE IFRAME API AUDIO TRANSPORT (Zero Misclicks, Always Accessible)
+    // =========================================================================
+    let ytPlayer = null;
+    let ytReady = false;
+    let ytPlaying = false;
+    let pendingPlay = false;
+    let timePollTimer = null;
+    let isSeeking = false;
+    let videoVisible = false;
+
+    function formatSec(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+
+    function updatePlayButtonUI(playing) {
+      ytPlaying = playing;
+      if (playing) {
+        playPauseIcon.textContent = '⏸';
+        playPauseText.textContent = 'השהה';
+        playPauseBtn.className = 'px-3 py-1 rounded-lg bg-[#D97706] hover:bg-[#b86304] text-white text-xs font-bold transition-colors flex items-center gap-1.5 min-w-[78px] justify-center';
+      } else {
+        playPauseIcon.textContent = '▶';
+        playPauseText.textContent = 'נגן';
+        playPauseBtn.className = 'px-3 py-1 rounded-lg bg-[#0F6E6E] hover:bg-[#138585] text-white text-xs font-bold transition-colors flex items-center gap-1.5 min-w-[78px] justify-center';
+      }
+    }
+
+    function updateTimeUI() {
+      if (!ytPlayer || !ytReady || typeof ytPlayer.getCurrentTime !== 'function') return;
+      const cur = ytPlayer.getCurrentTime() || 0;
+      const dur = ytPlayer.getDuration() || 0;
+      if (dur > 0 && !isSeeking) {
+        seekBar.max = dur;
+        seekBar.value = cur;
+      }
+      timeDisplay.textContent = `${formatSec(cur)} / ${formatSec(dur)}`;
+    }
+
+    function startTimePoll() {
+      if (timePollTimer) return;
+      timePollTimer = setInterval(updateTimeUI, 400);
+    }
+
+    function stopTimePoll() {
+      if (timePollTimer) {
+        clearInterval(timePollTimer);
+        timePollTimer = null;
+      }
+    }
+
+    function initYouTubePlayer() {
+      if (ytPlayer) return;
+      ytPlayer = new YT.Player('yt-player-mount', {
+        width: '320',
+        height: '180',
+        videoId: YT_VIDEO_ID,
+        playerVars: {
+          rel: 0,
+          playsinline: 1,
+          modestbranding: 1
+        },
+        events: {
+          onReady: () => {
+            ytReady = true;
+            updateTimeUI();
+            if (pendingPlay) {
+              pendingPlay = false;
+              ytPlayer.playVideo();
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              updatePlayButtonUI(true);
+              startTimePoll();
+            } else if (
+              event.data === YT.PlayerState.PAUSED ||
+              event.data === YT.PlayerState.ENDED ||
+              event.data === YT.PlayerState.CUED ||
+              event.data === YT.PlayerState.UNSTARTED
+            ) {
+              updatePlayButtonUI(false);
+              updateTimeUI();
+              stopTimePoll();
+            }
+          },
+          onError: () => {
+            pendingPlay = false;
+            updatePlayButtonUI(false);
+            setVideoVisible(true);
+          }
+        }
+      });
+    }
+
+    window.onYouTubeIframeAPIReady = initYouTubePlayer;
+
+    (function loadYouTubeApi() {
+      if (window.YT && window.YT.Player) {
+        initYouTubePlayer();
+      } else {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+    })();
+
+    function togglePlayPause() {
+      if (!ytReady || !ytPlayer) {
+        pendingPlay = true;
+        playPauseText.textContent = 'טוען...';
+        return;
+      }
+      if (ytPlaying) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
+    }
+
+    function stopMusic() {
+      pendingPlay = false;
+      if (ytReady && ytPlayer && typeof ytPlayer.stopVideo === 'function') {
+        ytPlayer.stopVideo();
+      }
+      updatePlayButtonUI(false);
+      stopTimePoll();
+      seekBar.value = 0;
+      const dur = (ytReady && ytPlayer && typeof ytPlayer.getDuration === 'function') ? ytPlayer.getDuration() : 0;
+      timeDisplay.textContent = `0:00 / ${formatSec(dur)}`;
+    }
+
+    function seekRelative(deltaSec) {
+      if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+      const cur = ytPlayer.getCurrentTime() || 0;
+      const dur = ytPlayer.getDuration() || 0;
+      const target = Math.max(0, Math.min(dur || cur + deltaSec, cur + deltaSec));
+      ytPlayer.seekTo(target, true);
+      updateTimeUI();
+    }
+
+    playPauseBtn.addEventListener('click', togglePlayPause);
+    stopBtn.addEventListener('click', stopMusic);
+    rewBtn.addEventListener('click', () => seekRelative(-15));
+    fwdBtn.addEventListener('click', () => seekRelative(15));
+
+    seekBar.addEventListener('input', () => {
+      isSeeking = true;
+      const dur = Number(seekBar.max) || 0;
+      timeDisplay.textContent = `${formatSec(Number(seekBar.value))} / ${formatSec(dur)}`;
+    });
+
+    seekBar.addEventListener('change', () => {
+      isSeeking = false;
+      if (ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+        ytPlayer.seekTo(Number(seekBar.value), true);
+      }
+    });
+
+    function setVideoVisible(show) {
+      videoVisible = show;
+      if (show) {
+        ytFloatingPanel.classList.remove('yt-hidden-offscreen');
+        ytFloatingPanel.classList.add('yt-visible-floating');
+        toggleVideoBtn.textContent = '🎬 הסתר וידאו';
+      } else {
+        ytFloatingPanel.classList.remove('yt-visible-floating');
+        ytFloatingPanel.classList.add('yt-hidden-offscreen');
+        toggleVideoBtn.textContent = '🎬 וידאו';
+      }
+    }
+
+    toggleVideoBtn.addEventListener('click', () => setVideoVisible(!videoVisible));
+    hideVideoBtn.addEventListener('click', () => setVideoVisible(false));
+
+    // =========================================================================
+    // TRUE FULL SCREEN MODE (Keeps Slim Sticky Bar Pinned at Top)
+    // =========================================================================
+    function updateFullscreenBtn() {
+      const isFs = Boolean(document.fullscreenElement);
+      fullscreenBtn.textContent = isFs ? '✕ יציאה ממסך מלא' : '⛶ מסך מלא';
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+    }
+
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', updateFullscreenBtn);
+
+    // =========================================================================
+    // PDF.JS FULL ORCHESTRAL SCORE RENDERER
+    // =========================================================================
+    let pdfDoc = null;
+    let currentPage = 1;
+    let scale = 1.45;
+    let renderTask = null;
+
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    async function renderPage(num) {
+      if (!pdfDoc) return;
+      try {
+        if (renderTask) {
+          try { renderTask.cancel(); } catch (e) {}
+        }
+        const page = await pdfDoc.getPage(num);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const viewport = page.getViewport({ scale });
+        canvas.width = Math.floor(viewport.width * dpr);
+        canvas.height = Math.floor(viewport.height * dpr);
+        canvas.style.width = `${Math.floor(viewport.width)}px`;
+        canvas.style.height = `${Math.floor(viewport.height)}px`;
+
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        renderTask = page.render({ canvasContext: ctx, viewport });
+        await renderTask.promise;
+        renderTask = null;
+
+        canvas.classList.remove('hidden');
+        bottomNav.classList.remove('hidden');
+        statusMsg.classList.add('hidden');
+
+        const label = `עמוד ${currentPage} / ${pdfDoc.numPages}`;
+        pageIndicator.textContent = label;
+        pageIndicatorBottom.textContent = label;
+        zoomLabel.textContent = `${Math.round((scale / 1.45) * 100)}%`;
+      } catch (err) {
+        if (err && err.name === 'RenderingCancelledException') return;
+        statusMsg.classList.remove('hidden');
+        statusMsg.textContent = 'שגיאה בהצגת העמוד. ניתן לפתוח את קובץ ה-PDF מהכפתור למעלה.';
+      }
+    }
+
+    function goPrev() {
+      if (!pdfDoc || currentPage <= 1) return;
+      currentPage--;
+      renderPage(currentPage);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goNext() {
+      if (!pdfDoc || currentPage >= pdfDoc.numPages) return;
+      currentPage++;
+      renderPage(currentPage);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('prev-page-btn').addEventListener('click', goPrev);
+    document.getElementById('next-page-btn').addEventListener('click', goNext);
+    document.getElementById('prev-page-bottom-btn').addEventListener('click', goPrev);
+    document.getElementById('next-page-bottom-btn').addEventListener('click', goNext);
+
+    document.getElementById('zoom-in-btn').addEventListener('click', () => {
+      if (!pdfDoc) return;
+      scale = Math.min(2.75, +(scale + 0.25).toFixed(2));
+      renderPage(currentPage);
+    });
+
+    document.getElementById('zoom-out-btn').addEventListener('click', () => {
+      if (!pdfDoc) return;
+      scale = Math.max(0.75, +(scale - 0.25).toFixed(2));
+      renderPage(currentPage);
+    });
+
+    // Keyboard Shortcuts: Arrows for pages, Space for Play/Pause, F for Fullscreen
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea') return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goNext();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goPrev();
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlayPause();
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleFullscreen();
+      }
+    });
+
+    (async function init() {
+      try {
+        pdfDoc = await pdfjsLib.getDocument(PDF_URL).promise;
+        renderPage(1);
+      } catch (err) {
+        statusMsg.textContent = 'לא ניתן לטעון את הפרטיטורה. לחצו על „PDF ↗”.';
+      }
+    })();
+  </script>
+</body>
+</html>
