@@ -25,9 +25,9 @@
     .actions{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
     button,.action-link{display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
     .actions button[aria-pressed=true],.actions button[aria-expanded=true]{background:var(--teal);color:white;border-color:var(--teal)}
-    .opening-actions{display:flex;flex-wrap:wrap;gap:8px}
     .comparison{margin-block:12px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
     .comparison h3{margin-block-end:4px}
+    .ornament-notes{margin-block:6px 0;padding-inline-start:1.25em}
     .comparison .credit{font-size:.88rem;color:var(--muted)}
     #ornaments-video iframe{display:block;width:min(100%,640px);height:auto;min-height:200px;aspect-ratio:16/9;border:0;border-radius:8px;margin-block:12px}
     .panel{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,26px)}
@@ -40,12 +40,10 @@
     [hidden]{display:none!important}
     .caption{padding:8px 12px;background:#eef5f4;color:var(--ink);font-weight:bold;margin-block:9px;border-radius:6px}
     .listen-note{color:var(--muted)}
-    #slow{margin-inline-start:auto}
     footer{font-size:.83rem;color:var(--muted);border-block-start:1px solid var(--line);padding-block-start:12px}
     @media(max-width:640px){
       main{padding-inline:12px}
       header{grid-template-columns:1fr 90px;gap:12px}
-      #slow{margin-inline-start:0}
       .panel{padding:12px}
     }
   </style>
@@ -77,23 +75,25 @@
       <button type="button" data-mode="right" aria-pressed="false">יד ימין בלבד</button>
       <button type="button" data-mode="left" aria-pressed="false">יד שמאל בלבד</button>
       <button type="button" data-mode="both" aria-pressed="false">שני הקולות יחד</button>
-      <div class="opening-actions">
-        <button type="button" data-mode="opening" aria-pressed="false"><span>נגינת תיבות <bdi>1–2</bdi></span></button>
-        <button type="button" id="ornaments-toggle" aria-expanded="false" aria-controls="ornaments">קישוטים</button>
-      </div>
+      <button type="button" id="ornaments-toggle" aria-expanded="false" aria-controls="ornaments">קישוטים</button>
       <button type="button" data-mode="full" aria-pressed="false">כל היצירה</button>
       <button type="button" id="slow" aria-pressed="false">נגינה איטית</button>
     </div>
     <section class="comparison" id="ornaments" aria-labelledby="ornaments-title" hidden>
       <h3 id="ornaments-title">קישוטים</h3>
-      <p>הקשיבו לאופן שבו כל ביצוע מתחיל את הטריל, מרווח בין הצלילים ועובר לתיבה 2.</p>
-      <p>ביד ימין כתוב סי. במימוש הממוחשב נשמע <bdi lang="en">C–B–C–B</bdi>. הדו הראשון נשמע יחד עם הפה ביד שמאל.</p>
+      <p>הקשיבו לצליל שפותח כל קישוט, למרווחים בין הצלילים ולאופן שבו יד ימין ממשיכה אחריו.</p>
+      <ul class="ornament-notes">
+        <li><strong>תיבה 1, פעמה 4.</strong> ביד ימין כתוב סי. במימוש הממוחשב נשמע דו–סי–דו–סי (<bdi lang="en">C–B–C–B</bdi>). הדו הראשון נשמע יחד עם פה ביד שמאל. אחרי הקישוט יד ימין ממשיכה לדו.</li>
+        <li><strong>תיבה 2, פעמה 4.</strong> ביד ימין כתוב פה. במימוש הממוחשב נשמע סול–פה–סול–פה (<bdi lang="en">G–F–G–F</bdi>). הסול הראשון נשמע יחד עם דו ביד שמאל. אחרי הקישוט יד ימין ממשיכה לסול בסוף השורה.</li>
+      </ul>
       <div class="actions">
         <button type="button" data-mode="ornament" aria-pressed="false"><span>ביצוע ממוחשב · תיבות <bdi>1–2</bdi></span></button>
-        <button type="button" id="ornaments-human" aria-controls="ornaments-video"><span>ביצוע אנושי · <bdi>0:00–0:07</bdi></span></button>
+        <button type="button" id="ornaments-human" aria-controls="ornaments-video" hidden><span>ביצוע אנושי · <bdi>0:00–0:07</bdi></span></button>
+        <a class="action-link" id="ornaments-hosted" href="https://dangang.github.io/teacher-tools/tools/bach-invention/#ornaments" hidden>ביצוע אנושי בדף המקוון</a>
       </div>
+      <p id="ornaments-local-note" class="credit" hidden>פתחו את הדף המקוון כדי לנגן את הקטע ולעצור אוטומטית ב־<bdi>0:07</bdi>.</p>
       <div id="ornaments-video" hidden></div>
-      <p class="credit">הועלה ל־YouTube על ידי <bdi>Little Black Dots</bdi>. אם הנגן לא נטען, <a id="ornaments-youtube" href="https://www.youtube.com/watch?v=R4IzqJtD4dM">צפו ב־YouTube</a>, הקשיבו לטריל בסוף תיבה 1 ועצרו ב־<bdi>0:07</bdi>.</p>
+      <p class="credit">הועלה ל־YouTube על ידי <bdi>Little Black Dots</bdi>. אם הנגן לא נטען, <a id="ornaments-youtube" href="https://www.youtube.com/watch?v=R4IzqJtD4dM">צפו ב־YouTube</a> ועצרו ידנית ב־<bdi>0:07</bdi>.</p>
     </section>
     <div class="stage">
       <video id="score-player" controls playsinline preload="auto" width="1280" height="720" poster="bach-score-preview.jpg" aria-label="תווים וקלידים מסונכרנים לנגינה, תיבות 1 עד 4">
@@ -120,15 +120,14 @@
   const ornaments = document.querySelector('#ornaments');
   const ornamentsToggle = document.querySelector('#ornaments-toggle');
   const youtube = document.querySelector('#ornaments-youtube');
+  const humanButton = document.querySelector('#ornaments-human');
   const humanVideo = document.querySelector('#ornaments-video');
   const modeButtons = document.querySelectorAll('#listen [data-mode]');
-  const firstSystem = 'bach-bwv772-bars-1-2.mp4';
   const modes = {
     right: { source: 'bach-bwv772-right-hand.mp4', voice: 'upper', text: 'תיבות 1–4 · יד ימין בלבד, במפתח סול' },
     left: { source: 'bach-bwv772-left-hand.mp4', voice: 'lower', text: 'תיבות 1–4 · יד שמאל בלבד, במפתח פה. החיקוי נכנס אחרי שתי פעימות.' },
     both: { source: 'bach-bwv772-first-two-systems.mp4', text: 'תיבות 1–4 · שני הקולות יחד' },
-    opening: { source: firstSystem, text: 'תיבות 1–2 · שני הקולות יחד' },
-    ornament: { source: firstSystem, text: 'ביצוע ממוחשב · שורת התווים הראשונה, תיבות 1–2' },
+    ornament: { source: 'bach-bwv772-bars-1-2.mp4', text: 'ביצוע ממוחשב · שורת התווים הראשונה, תיבות 1–2' },
     full: { source: 'bach-bwv772-complete-lesson.mp4', text: 'כל היצירה · שני הקולות יחד' }
   };
   let selected = 'both';
@@ -251,7 +250,11 @@
     humanVideo.replaceChildren();
     humanVideo.hidden = true;
   }
-  document.querySelector('#ornaments-human').addEventListener('click', () => {
+  const isLocalFile = location.protocol === 'file:';
+  humanButton.hidden = isLocalFile;
+  document.querySelector('#ornaments-hosted').hidden = !isLocalFile;
+  document.querySelector('#ornaments-local-note').hidden = !isLocalFile;
+  humanButton.addEventListener('click', () => {
     score.pause();
     const player = document.createElement('iframe');
     player.title = 'ביצוע אנושי של האינוונציה מאת באך, Little Black Dots';
