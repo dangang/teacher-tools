@@ -29,6 +29,7 @@
     .comparison{margin-block:12px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
     .comparison h3{margin-block-end:4px}
     .comparison .credit{font-size:.88rem;color:var(--muted)}
+    #ornaments-video iframe{display:block;width:min(100%,640px);height:auto;min-height:200px;aspect-ratio:16/9;border:0;border-radius:8px;margin-block:12px}
     .panel{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,26px)}
     .bio p{max-width:72ch}
     .bio p + p{margin-block-start:.75em}
@@ -89,9 +90,10 @@
       <p>ביד ימין כתוב סי. במימוש הממוחשב נשמע <bdi lang="en">C–B–C–B</bdi>. הדו הראשון נשמע יחד עם הפה ביד שמאל.</p>
       <div class="actions">
         <button type="button" data-mode="ornament" aria-pressed="false"><span>ביצוע ממוחשב · תיבות <bdi>1–2</bdi></span></button>
-        <a class="action-link" id="ornaments-youtube" href="https://www.youtube.com/watch?v=R4IzqJtD4dM">ביצוע אנושי · צפייה ב־YouTube</a>
+        <button type="button" id="ornaments-human" aria-controls="ornaments-video"><span>ביצוע אנושי · <bdi>0:00–0:07</bdi></span></button>
       </div>
-      <p class="credit">הועלה ל־YouTube על ידי <bdi>Little Black Dots</bdi>. הקשיבו לטריל בסוף תיבה 1. חזרו לכאן בעזרת כפתור החזרה בדפדפן.</p>
+      <div id="ornaments-video" hidden></div>
+      <p class="credit">הועלה ל־YouTube על ידי <bdi>Little Black Dots</bdi>. אם הנגן לא נטען, <a id="ornaments-youtube" href="https://www.youtube.com/watch?v=R4IzqJtD4dM">צפו ב־YouTube</a>, הקשיבו לטריל בסוף תיבה 1 ועצרו ב־<bdi>0:07</bdi>.</p>
     </section>
     <div class="stage">
       <video id="score-player" controls playsinline preload="auto" width="1280" height="720" poster="bach-score-preview.jpg" aria-label="תווים וקלידים מסונכרנים לנגינה, תיבות 1 עד 4">
@@ -118,6 +120,7 @@
   const ornaments = document.querySelector('#ornaments');
   const ornamentsToggle = document.querySelector('#ornaments-toggle');
   const youtube = document.querySelector('#ornaments-youtube');
+  const humanVideo = document.querySelector('#ornaments-video');
   const modeButtons = document.querySelectorAll('#listen [data-mode]');
   const firstSystem = 'bach-bwv772-bars-1-2.mp4';
   const modes = {
@@ -194,6 +197,7 @@
   }
 
   score.addEventListener('play', () => {
+    stopHumanVideo();
     mediaError.hidden = true;
     syncModeButtons();
     scheduleTrace();
@@ -236,12 +240,30 @@
   function showOrnaments(open) {
     ornaments.hidden = !open;
     ornamentsToggle.setAttribute('aria-expanded', String(open));
-    if (!open && selected === 'ornament') score.pause();
+    if (!open) {
+      stopHumanVideo();
+      if (selected === 'ornament') score.pause();
+    }
   }
   ornamentsToggle.addEventListener('click', () => showOrnaments(ornaments.hidden));
   if (location.hash === '#ornaments') showOrnaments(true);
+  function stopHumanVideo() {
+    humanVideo.replaceChildren();
+    humanVideo.hidden = true;
+  }
+  document.querySelector('#ornaments-human').addEventListener('click', () => {
+    score.pause();
+    const player = document.createElement('iframe');
+    player.title = 'ביצוע אנושי של האינוונציה מאת באך, Little Black Dots';
+    player.src = 'https://www.youtube.com/embed/R4IzqJtD4dM?autoplay=1&start=0&end=7&playsinline=1&rel=0';
+    player.allow = 'autoplay; encrypted-media; fullscreen';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    humanVideo.replaceChildren(player);
+    humanVideo.hidden = false;
+  });
   function leaveForYouTube() {
     score.pause();
+    stopHumanVideo();
     history.replaceState(history.state, '', '#ornaments');
   }
   youtube.addEventListener('click', leaveForYouTube);
