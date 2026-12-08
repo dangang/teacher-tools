@@ -23,8 +23,12 @@
     a{color:var(--teal);text-underline-offset:.18em}
     a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
     .actions{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
-    button{display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
-    .actions button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+    button,.action-link{display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+    .actions button[aria-pressed=true],.actions button[aria-expanded=true]{background:var(--teal);color:white;border-color:var(--teal)}
+    .opening-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .comparison{margin-block:12px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+    .comparison h3{margin-block-end:4px}
+    .comparison .credit{font-size:.88rem;color:var(--muted)}
     .panel{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,26px)}
     .bio p{max-width:72ch}
     .bio p + p{margin-block-start:.75em}
@@ -72,9 +76,23 @@
       <button type="button" data-mode="right" aria-pressed="false">יד ימין בלבד</button>
       <button type="button" data-mode="left" aria-pressed="false">יד שמאל בלבד</button>
       <button type="button" data-mode="both" aria-pressed="false">שני הקולות יחד</button>
+      <div class="opening-actions">
+        <button type="button" data-mode="opening" aria-pressed="false"><span>נגינת תיבות <bdi>1–2</bdi></span></button>
+        <button type="button" id="ornaments-toggle" aria-expanded="false" aria-controls="ornaments">קישוטים</button>
+      </div>
       <button type="button" data-mode="full" aria-pressed="false">כל היצירה</button>
       <button type="button" id="slow" aria-pressed="false">נגינה איטית</button>
     </div>
+    <section class="comparison" id="ornaments" aria-labelledby="ornaments-title" hidden>
+      <h3 id="ornaments-title">קישוטים</h3>
+      <p>הקשיבו לאופן שבו כל ביצוע מתחיל את הטריל, מרווח בין הצלילים ועובר לתיבה 2.</p>
+      <p>ביד ימין כתוב סי. במימוש הממוחשב נשמע <bdi lang="en">C–B–C–B</bdi>. הדו הראשון נשמע יחד עם הפה ביד שמאל.</p>
+      <div class="actions">
+        <button type="button" data-mode="ornament" aria-pressed="false">ביצוע ממוחשב</button>
+        <a class="action-link" id="ornaments-youtube" href="https://www.youtube.com/watch?v=R4IzqJtD4dM">ביצוע אנושי · צפייה ב־YouTube</a>
+      </div>
+      <p class="credit">הועלה ל־YouTube על ידי <bdi>Little Black Dots</bdi>. הקשיבו לטריל בסוף תיבה 1. חזרו לכאן בעזרת כפתור החזרה בדפדפן.</p>
+    </section>
     <div class="stage">
       <video id="score-player" controls playsinline preload="auto" width="1280" height="720" poster="bach-score-preview.jpg" aria-label="תווים וקלידים מסונכרנים לנגינה, תיבות 1 עד 4">
         <source src="bach-bwv772-first-two-systems.mp4" type="video/mp4">
@@ -97,11 +115,16 @@
   const slow = document.querySelector('#slow');
   const controls = document.querySelector('#play-actions');
   const modeNote = document.querySelector('#listen-mode');
-  const modeButtons = controls.querySelectorAll('[data-mode]');
+  const ornaments = document.querySelector('#ornaments');
+  const ornamentsToggle = document.querySelector('#ornaments-toggle');
+  const youtube = document.querySelector('#ornaments-youtube');
+  const modeButtons = document.querySelectorAll('#listen [data-mode]');
   const modes = {
     right: { source: 'bach-bwv772-right-hand.mp4', voice: 'upper', text: 'תיבות 1–4 · יד ימין בלבד, במפתח סול' },
     left: { source: 'bach-bwv772-left-hand.mp4', voice: 'lower', text: 'תיבות 1–4 · יד שמאל בלבד, במפתח פה. החיקוי נכנס אחרי שתי פעימות.' },
     both: { source: 'bach-bwv772-first-two-systems.mp4', text: 'תיבות 1–4 · שני הקולות יחד' },
+    opening: { source: 'bach-bwv772-bars-1-2.mp4', text: 'תיבות 1–2 · שני הקולות יחד' },
+    ornament: { source: 'bach-bwv772-first-trill.mp4', traceOffset: 2.5, text: 'הטריל הראשון · מסוף תיבה 1 אל תיבה 2' },
     full: { source: 'bach-bwv772-complete-lesson.mp4', text: 'כל היצירה · שני הקולות יחד' }
   };
   let selected = 'both';
@@ -120,7 +143,8 @@
   let displayedPoint = null;
 
   function updateTrace(time) {
-    const { voice } = modes[selected];
+    const { voice, traceOffset = 0 } = modes[selected];
+    time += traceOffset;
     const motif = motifs.find(entry => (!voice || entry.voice === voice)
       && time >= entry.start && time < entry.start + 1.75);
     const point = motif?.points[Math.floor((time - motif.start) * 4)] ?? null;
@@ -209,6 +233,21 @@
       catch (error) { if (error.name !== 'AbortError') mediaError.hidden = false; }
     });
   }
+  function showOrnaments(open) {
+    ornaments.hidden = !open;
+    ornamentsToggle.setAttribute('aria-expanded', String(open));
+    if (!open && selected === 'ornament') score.pause();
+  }
+  ornamentsToggle.addEventListener('click', () => showOrnaments(ornaments.hidden));
+  if (location.hash === '#ornaments') showOrnaments(true);
+  function leaveForYouTube() {
+    score.pause();
+    history.replaceState(history.state, '', '#ornaments');
+  }
+  youtube.addEventListener('click', leaveForYouTube);
+  youtube.addEventListener('auxclick', event => {
+    if (event.button === 1) leaveForYouTube();
+  });
   slow.addEventListener('click', () => {
     const isSlow = slow.getAttribute('aria-pressed') === 'false';
     score.defaultPlaybackRate = isSlow ? 0.75 : 1;
