@@ -88,7 +88,7 @@
       <p>הקשיבו לאופן שבו כל ביצוע מתחיל את הטריל, מרווח בין הצלילים ועובר לתיבה 2.</p>
       <p>ביד ימין כתוב סי. במימוש הממוחשב נשמע <bdi lang="en">C–B–C–B</bdi>. הדו הראשון נשמע יחד עם הפה ביד שמאל.</p>
       <div class="actions">
-        <button type="button" data-mode="ornament" aria-pressed="false">ביצוע ממוחשב</button>
+        <button type="button" data-mode="ornament" aria-pressed="false"><span>ביצוע ממוחשב · תיבות <bdi>1–2</bdi></span></button>
         <a class="action-link" id="ornaments-youtube" href="https://www.youtube.com/watch?v=R4IzqJtD4dM">ביצוע אנושי · צפייה ב־YouTube</a>
       </div>
       <p class="credit">הועלה ל־YouTube על ידי <bdi>Little Black Dots</bdi>. הקשיבו לטריל בסוף תיבה 1. חזרו לכאן בעזרת כפתור החזרה בדפדפן.</p>
@@ -119,12 +119,13 @@
   const ornamentsToggle = document.querySelector('#ornaments-toggle');
   const youtube = document.querySelector('#ornaments-youtube');
   const modeButtons = document.querySelectorAll('#listen [data-mode]');
+  const firstSystem = 'bach-bwv772-bars-1-2.mp4';
   const modes = {
     right: { source: 'bach-bwv772-right-hand.mp4', voice: 'upper', text: 'תיבות 1–4 · יד ימין בלבד, במפתח סול' },
     left: { source: 'bach-bwv772-left-hand.mp4', voice: 'lower', text: 'תיבות 1–4 · יד שמאל בלבד, במפתח פה. החיקוי נכנס אחרי שתי פעימות.' },
     both: { source: 'bach-bwv772-first-two-systems.mp4', text: 'תיבות 1–4 · שני הקולות יחד' },
-    opening: { source: 'bach-bwv772-bars-1-2.mp4', text: 'תיבות 1–2 · שני הקולות יחד' },
-    ornament: { source: 'bach-bwv772-first-trill.mp4', traceOffset: 2.5, text: 'הטריל הראשון · מסוף תיבה 1 אל תיבה 2' },
+    opening: { source: firstSystem, text: 'תיבות 1–2 · שני הקולות יחד' },
+    ornament: { source: firstSystem, text: 'ביצוע ממוחשב · שורת התווים הראשונה, תיבות 1–2' },
     full: { source: 'bach-bwv772-complete-lesson.mp4', text: 'כל היצירה · שני הקולות יחד' }
   };
   let selected = 'both';
@@ -143,8 +144,7 @@
   let displayedPoint = null;
 
   function updateTrace(time) {
-    const { voice, traceOffset = 0 } = modes[selected];
-    time += traceOffset;
+    const { voice } = modes[selected];
     const motif = motifs.find(entry => (!voice || entry.voice === voice)
       && time >= entry.start && time < entry.start + 1.75);
     const point = motif?.points[Math.floor((time - motif.start) * 4)] ?? null;
